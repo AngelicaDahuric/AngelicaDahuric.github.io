@@ -1,0 +1,6020 @@
+{
+  "version": 1,
+  "updated": "2026-12-13",
+  "papers": [
+    {
+      "id": "2611.05993",
+      "name": "Decouple to Reuse",
+      "date": "2026-11-04",
+      "title": "Decouple to Reuse: Fine-Grained Knowledge Augmentation for Time Series Foundation Models",
+      "category": "细粒度与频域多变量",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2611.05993",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "港科大(广州) + 腾讯",
+      "setup": "冻结 TSFM + 两阶段训练双分支残差码本",
+      "hardware": "未明示（推测单卡 24G GPU 可跑）",
+      "open": "是",
+      "repo": "https://github.com/yuppielqx/TSFM-Component-Token-Adapter",
+      "summary": "将预训练知识解耦为趋势与季节双分支残差码本，动态检索并门控融合进冻结 TSFM。",
+      "results": [
+        {
+          "ref": "2",
+          "metric": "ChronosBolt-base → TimeFKA，平均 MSE",
+          "values": "ETTh1 0.4479 → 0.4053\nETTh2 0.3666 → 0.3116\nETTm1 0.4208 → 0.3510\nETTm2 0.2905 → 0.2658\nExchange-rate 0.3712 → 0.3508\nElectricity 0.1588 → 0.1528\nWeather 0.2631 → 0.2282\nTraffic 0.4349 → 0.3756"
+        }
+      ]
+    },
+    {
+      "id": "2610.07834",
+      "name": "FreshCast",
+      "date": "2026-10-06",
+      "title": "FreshCast: Timely and Complementary Retrieval for Frozen Time Series Forecasters",
+      "category": "冻结基座免训练",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2610.07834",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "华南师范大学",
+      "setup": "即插即用、免训练；流式记忆库 + 验证集闭式校准权重",
+      "hardware": "未明示（CPU / 单卡均可）",
+      "open": "否",
+      "repo": "",
+      "summary": "提出“时效性 + 互补性”双准则，用流式记忆库持续写入部署后新观测并闭式校准权重（L=96 平均 MSE 降 14.0%）。",
+      "results": [
+        {
+          "ref": "1",
+          "metric": "iTransformer → FreshCast，平均 MSE",
+          "values": "ETTh1 0.472 → 0.406\nETTh2 0.387 → 0.376\nETTm1 0.413 → 0.335\nETTm2 0.290 → 0.252\nWeather 0.270 → 0.225\nElectricity 0.175 → 0.153\nTraffic 0.424 → 0.384"
+        }
+      ]
+    },
+    {
+      "id": "2610.04827",
+      "name": "GRAM",
+      "date": "2026-10-04",
+      "title": "GRAM: Correcting Frozen Time-Series Foundation Models via Graph-Retrieved Amplitude Memory",
+      "category": "残差与不确定性校准",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2610.04827",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "华东师大 + 北大 + 港中文 + 上海 AI Lab",
+      "setup": "冻结 TSFM + 离线构建幅值误差原型图，在线检索修正",
+      "hardware": "未明示（推测单卡 24G GPU 可跑）",
+      "open": "是",
+      "repo": "https://github.com/ecnuabmlab/gram",
+      "summary": "用幅值记忆模块（AMM）与原型图模块（PGM）提取冻结 TSFM 的系统性偏差原型，抑制随机波动。",
+      "results": [
+        {
+          "ref": "1",
+          "metric": "Moirai → GRAM，平均 MSE",
+          "values": "ETTh1 0.620 → 0.530\nETTh2 0.451 → 0.405\nETTm1 0.740 → 0.617\nETTm2 0.404 → 0.344\nECL 0.520 → 0.391\nWeather 0.374 → 0.315\nExchange 0.601 → 0.463"
+        }
+      ]
+    },
+    {
+      "id": "2610.04109",
+      "name": "SEER",
+      "date": "2026-10-02",
+      "title": "SEER: Self-Evolving Event Reasoning and Retrieval for Time Series Forecasting",
+      "category": "多模态事件与生成",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2610.04109",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "Google Cloud AI Research + 弗吉尼亚大学",
+      "setup": "冻结 LLM 骨干 + 外部事件/新闻源 + 闭环反思记忆",
+      "hardware": "需 LLM API 或本地大模型 GPU",
+      "open": "是",
+      "repo": "https://github.com/BennyTMT/SEER",
+      "summary": "闭环自演化事件推理与检索，将预测误差转化为反思检索记忆与持久因果知识库，严格防未来泄漏。",
+      "results": [
+        {
+          "ref": "2",
+          "metric": "MAE，Stock 为 Acc %",
+          "values": "Memory 6M 240.3\nMemory 9M 291.5\nSSD 6M 194.2\nSSD 9M 285.8\nStock 38.25\nWeather 2.547\nElectricity 1473.3"
+        }
+      ]
+    },
+    {
+      "id": "2609.36281",
+      "name": "GNA",
+      "date": "2026-09-28",
+      "title": "GNA: Granular Neighbor Assembly for Retrieval-Augmented Multivariate Time-Series Forecasting",
+      "category": "细粒度与频域多变量",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2609.36281",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "CERN（欧洲核子研究中心）",
+      "setup": "训练检索嵌入与门控层 + Transformer 基座（在线检索 19-25ms）",
+      "hardware": "实测 24GB / 40GB 单卡 GPU（在线检索可 CPU）",
+      "open": "否",
+      "repo": "",
+      "summary": "整窗邻居 + 逐变量邻居双粒度组装，在 85/96 个设置下优于基础 Transformer。",
+      "results": [
+        {
+          "ref": "1",
+          "metric": "GridTST → GNA，平均 MSE",
+          "values": "PEMS03 0.153 → 0.082\nPEMS04 0.174 → 0.080\nPEMS07 0.134 → 0.065\nPEMS08 0.184 → 0.076\nETTh1 0.456 → 0.463\nETTh2 0.395 → 0.420\nETTm1 0.386 → 0.359\nETTm2 0.287 → 0.272\nECL 0.174 → 0.153\nSolar 0.228 → 0.198\nTraffic 0.412 → 0.397\nWeather 0.245 → 0.235"
+        }
+      ]
+    },
+    {
+      "id": "2609.22977",
+      "name": "CASP-LLM",
+      "date": "2026-09-19",
+      "title": "Beyond Similarity: Coverage-Aware Prompt Selection for Time Series Forecasting with LLMs",
+      "category": "非平稳与检索质量",
+      "status": "作者确认录用",
+      "evidence": "https://arxiv.org/abs/2609.22977",
+      "venue": "EMNLP Findings",
+      "time": "2026-10-24～29",
+      "event": "https://2026.emnlp.org/",
+      "location": "匈牙利布达佩斯",
+      "team": "韩国延世大学",
+      "setup": "基于 Time-Series-Library；无额外参数覆盖度正则 + LLM 提示池",
+      "hardware": "实测 1–2× NVIDIA L40S GPU",
+      "open": "是",
+      "repo": "https://github.com/dadaeun09/CASP-LLM",
+      "summary": "无额外参数覆盖度正则，缓解 Top-K 余弦检索对高频模式的偏置。",
+      "results": [
+        {
+          "ref": "1",
+          "metric": "H=96，MSE/MAE",
+          "values": "Weather 0.1483/0.2007\nETTh1 0.3714/0.4003\nETTh2 0.2846/0.3456\nETTm1 0.2965/0.3529\nETTm2 0.1651/0.2577\nElectricity 0.1342/0.2320"
+        }
+      ]
+    },
+    {
+      "id": "2609.03937",
+      "name": "RATL",
+      "date": "2026-09-03",
+      "title": "RATL: Learning from Retrieved Residuals for Robust Multivariate Time-Series Forecasting",
+      "category": "残差与不确定性校准",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2609.03937",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "独立/未标明机构（Yuchen He et al.）",
+      "setup": "冻结基础预测器（如 iTransformer）+ 训练轻量残差路由器",
+      "hardware": "未明示（推测单卡 24G GPU 可跑）",
+      "open": "否",
+      "repo": "",
+      "summary": "构建模型专属历史残差记忆库，通过集合感知路由器在推理期执行因果残差反馈校准。",
+      "results": [
+        {
+          "ref": "2",
+          "metric": "iTransformer → RATL，H=96，MSE",
+          "values": "ETTh1 .387 → .377\nETTh2 .304 → .297\nETTm1 .349 → .327\nETTm2 .185 → .178\nExchange .088 → .088\nWeather .176 → .165\nECL .148 → .134\nSolar .207 → .200\nTraffic .400 → .377"
+        },
+        {
+          "ref": "2",
+          "metric": "iTransformer → RATL，H=12，MSE",
+          "values": "PEMS03 .067 → .060\nPEMS04 .081 → .068\nPEMS07 .063 → .054\nPEMS08 .084 → .072"
+        }
+      ]
+    },
+    {
+      "id": "2608.23221",
+      "name": "PRR",
+      "date": "2026-08-24",
+      "title": "Which Histories Matter for Time Series Forecasting? Learning Predictive Relevance with Future Supervision",
+      "category": "非平稳与检索质量",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2608.23221",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "韩国光云大学",
+      "setup": "未来监督训练检索器与重排器，对接冻结预测基座",
+      "hardware": "未明示（推测单卡消费级 GPU 可跑）",
+      "open": "是",
+      "repo": "https://github.com/dearyonghoon/which-histories-matter",
+      "summary": "用真实未来兼容性作为特权监督学习“预测相关性”检索器（推理仅用过去），AnalogFutureMSE 平均降 26.7%。",
+      "results": [
+        {
+          "ref": "10",
+          "metric": "相对 Direct 平均增益",
+          "values": "ETTh1 -0.75%\nWeather +2.39%\nElectricity +0.40%\nTraffic +0.51%\nExchange +0.35%\nSolar +5.55%"
+        }
+      ]
+    },
+    {
+      "id": "2608.14054",
+      "name": "RAEF",
+      "date": "2026-08-14",
+      "title": "Model-agnostic Retrieval-Augmented Extended Forecasting for time series",
+      "category": "冻结基座免训练",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2608.14054",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "德国 FAU（Vasileios Belagiannis 团队）",
+      "setup": "免训练、模型无关；输入空间检索并拼接喂给冻结 TSFM",
+      "hardware": "未明示（单卡消费级 GPU / CPU 即可）",
+      "open": "是",
+      "repo": "https://github.com/jpvilla1990/raef",
+      "summary": "直接在输入空间检索并用拼接替代平均聚合，在短历史场景下免微调媲美微调模型。",
+      "results": [
+        {
+          "ref": "1",
+          "metric": "MoiraiMoE → RAEF，L=128，MASE",
+          "values": "ET 0.8689 → 0.7962\nHuawei Cloud 0.9986 → 0.8632\npower 0.9210 → 0.9099\ntraffic 0.1576 → 0.1595\nfredMd 0.9076 → 0.7749\nelectricityUCI 2.4884 → 1.9808"
+        }
+      ]
+    },
+    {
+      "id": "2608.10553",
+      "name": "RCCP",
+      "date": "2026-08-11",
+      "title": "Retrieval-Corrected Conformal Prediction for Time Series",
+      "category": "残差与不确定性校准",
+      "status": "作者确认录用",
+      "evidence": "https://arxiv.org/abs/2608.10553",
+      "venue": "CIKM",
+      "time": "2026-11-07～11",
+      "event": "https://cikm2026.diag.uniroma1.it/",
+      "location": "意大利罗马",
+      "team": "韩国 UNIST",
+      "setup": "免训练；基于冻结预测器的历史残差做检索与共形区间校准",
+      "hardware": "极低开销（CPU 或任意单卡 GPU）",
+      "open": "是",
+      "repo": "https://github.com/jinsaaang/rccp",
+      "summary": "检索相似历史单侧残差构建非对称预测区间，并用标量共形校准保证覆盖率、降低 Winkler 分数。",
+      "results": [
+        {
+          "ref": "2",
+          "metric": "LSTM，α=0.1，区间宽度/Winkler",
+          "values": "Air 60.20/92.44\nSolar 18.31/26.08\nWind 58.75/83.79\nElectricity 0.16/0.22"
+        }
+      ]
+    },
+    {
+      "id": "2608.06223",
+      "name": "TS-RAG (Baidu)",
+      "date": "2026-08-06",
+      "title": "TS-RAG: Retrieval Augmented Generation for Time Series Forecasting",
+      "category": "多模态事件与生成",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2608.06223",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "百度（Baidu, Inc.）",
+      "setup": "端到端训练带 Reference Tokens 的时序预测模型",
+      "hardware": "实测 1× NVIDIA V100 GPU",
+      "open": "否",
+      "repo": "",
+      "summary": "针对中小参数量时序模型直接拼接检索序列效果不佳，设计专用 Reference Tokens 融合输入与检索序列。",
+      "results": [
+        {
+          "ref": "1",
+          "metric": "TS-RAG-CM，MSE/MAE",
+          "values": "ECL 0.169 / 0.270\nETTh1 0.437 / 0.439\nETTh2 0.366 / 0.396\nETTm1 0.379 / 0.395\nETTm2 0.266 / 0.318\nWeather 0.241 / 0.272"
+        }
+      ]
+    },
+    {
+      "id": "2608.05571",
+      "name": "Align-RAG",
+      "date": "2026-08-06",
+      "title": "Align-RAG: Alignment Is All You Need for TSFM In-Context Learning",
+      "category": "冻结基座免训练",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2608.05571",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "Stanford + Amazon",
+      "setup": "完全免训练；闭式幅值缩放+相位对齐，直接接入冻结 TSFM",
+      "hardware": "实测 RTX 3090 / H100（推理单卡 24G 足够）",
+      "open": "是",
+      "repo": "https://github.com/masadi-99/align-rag",
+      "summary": "无任何可学习参数即可在 Chronos-Bolt 上全胜 7 个基准的训练型适配器（平均 MSE -3.75%）。",
+      "results": [
+        {
+          "ref": "1",
+          "metric": "Bolt，H=64，MSE/MAE",
+          "values": "ETTh1 0.3434 / 0.3612\nETTh2 0.2379 / 0.2964\nETTm1 0.2671 / 0.3047\nETTm2 0.1384 / 0.2188\nWeather 0.1372 / 0.1729\nExchange 0.0620 / 0.1715\nElectricity 0.1119 / 0.2018"
+        }
+      ]
+    },
+    {
+      "id": "2607.12391",
+      "name": "ReDiTT",
+      "date": "2026-07-14",
+      "title": "ReDiTT: Retrieval Augmented Conditional Diffusion Transformers for Asynchronous Time Series",
+      "category": "多模态事件与生成",
+      "status": "作者确认录用",
+      "evidence": "https://arxiv.org/abs/2607.12391",
+      "venue": "TMLR",
+      "time": "2026",
+      "event": "",
+      "location": "期刊",
+      "team": "UBC + RBC Borealis AI",
+      "setup": "训练潜在空间条件扩散 Transformer + 检索记忆库",
+      "hardware": "实测 1× NVIDIA A100 40G GPU",
+      "open": "是",
+      "repo": "https://github.com/BorealisAI/ReDiTT",
+      "summary": "面向异步事件时序的潜在空间检索增强条件扩散 Transformer，提升长程稳定性与样本多样性。",
+      "results": [
+        {
+          "ref": "1",
+          "metric": "下一事件 k=7，RMSE/Acc %",
+          "values": "Amazon 0.352/60.9；Retweet 13.429/78.5；StackOverflow 1.048/53.0；Taobao 0.140/59.3；Taxi 0.239/94.5；Breakfast 1.054/15.1；MultiThumos 4.797/25.0"
+        }
+      ]
+    },
+    {
+      "id": "2607.08079",
+      "name": "PARA-PV",
+      "date": "2026-07-09",
+      "title": "PARA-PV: Physics-Aware Retrieval-Augmented PV Prediction Based on Frozen Foundation Model and Distribution Shift Correction",
+      "category": "垂直行业落地",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2607.08079",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "华北电力大学 + NTU",
+      "setup": "冻结 Chronos 先验 + 训练物理感知检索与分布偏移校正模块",
+      "hardware": "实测 1× NVIDIA RTX 3090 GPU",
+      "open": "是",
+      "repo": "https://github.com/weican1103/PARA-PV",
+      "summary": "光伏发电物理感知检索 + 冻结 Chronos 残差适配 + 分工况物理约束损失。",
+      "results": [
+        {
+          "ref": "1–2",
+          "metric": "H=4/16/48/96，MSE",
+          "values": "Data 1 0.0458/0.0949/0.1168/0.1272\nData 2 0.0275/0.0601/0.0878/0.1000"
+        }
+      ]
+    },
+    {
+      "id": "2606.19412",
+      "name": "SpecReTF",
+      "date": "2026-06-17",
+      "title": "Spectral Retrieval-Augmented Time-Series Forecasting",
+      "category": "细粒度与频域多变量",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2606.19412",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "澳大利亚迪肯大学 (A²I²)",
+      "setup": "加窗频域幅相检索 + EMA 近期加权 + 预测骨干训练",
+      "hardware": "实测 1× NVIDIA Tesla V100 GPU",
+      "open": "否",
+      "repo": "",
+      "summary": "加窗频域幅相相似度 + 指数移动平均（EMA）近期加权，克服时域检索的频谱盲区。",
+      "results": [
+        {
+          "ref": "1",
+          "metric": "MSE",
+          "values": "ETTh1 0.415\nETTh2 0.340\nETTm1 0.343\nETTm2 0.248\nElectricity 0.157\nExchange 0.445\nTraffic 0.431\nWeather 0.238"
+        }
+      ]
+    },
+    {
+      "id": "2606.14941",
+      "name": "SERAF",
+      "date": "2026-06-12",
+      "title": "Semantics-Enhanced Retrieval-Augmented Time Series Forecasting",
+      "category": "多模态事件与生成",
+      "status": "作者确认录用",
+      "evidence": "https://arxiv.org/abs/2606.14941",
+      "venue": "ICML Forecasting Workshop",
+      "time": "2026-07-11",
+      "event": "https://forecasting-workshop.github.io/",
+      "location": "韩国首尔",
+      "team": "伯明翰大学 + 西门子",
+      "setup": "冻结文本嵌入模型 + 数值/自生成文本双路检索",
+      "hardware": "实测 NVIDIA T4 / A100 GPU",
+      "open": "否",
+      "repo": "",
+      "summary": "多模态双检索框架，同时在原始数值时序与自生成文本描述上执行双路检索。",
+      "results": [
+        {
+          "ref": "1",
+          "metric": "MSE/MAE",
+          "values": "ETTh1 0.417/0.432\nETTh2 0.348/0.401\nETTm1 0.346/0.377\nETTm2 0.252/0.317\nWeather 0.235/0.280\nExchange 0.419/0.430\nElectricity 0.156/0.257"
+        }
+      ]
+    },
+    {
+      "id": "2606.04135",
+      "name": "SARAF",
+      "date": "2026-06-02",
+      "title": "Stationarity-Aware Retrieval-Augmented Time Series Forecasting",
+      "category": "非平稳与检索质量",
+      "status": "作者确认录用",
+      "evidence": "https://arxiv.org/abs/2606.04135",
+      "venue": "KDD Research",
+      "time": "2026-08-09～13",
+      "event": "https://www.kdd.org/conferences",
+      "location": "韩国济州",
+      "team": "伯明翰大学 + 西门子",
+      "setup": "公开 8 大基准；平稳性调制的多样性检索与聚合",
+      "hardware": "实测单张 NVIDIA GPU",
+      "open": "是",
+      "repo": "https://github.com/ShiqiaoZhou/SARAF",
+      "summary": "由数据集平稳性自动调制检索多样性强度，避免非平稳场景下纯相似度检索的冗余与失效。",
+      "results": [
+        {
+          "ref": "4",
+          "metric": "平均 MSE/MAE",
+          "values": "ETTh1 0.415/0.435\nETTh2 0.340/0.392\nETTm1 0.346/0.378\nETTm2 0.248/0.314\nExchange 0.394/0.415\nSolar 0.206/0.258\nElectricity 0.152/0.251\nTraffic 0.395/0.280"
+        }
+      ]
+    },
+    {
+      "id": "2605.24911",
+      "name": "ROAR",
+      "date": "2026-05-24",
+      "title": "ROAR: Retrieval Opportunity-Aware Refinement for Zero-Shot Time Series Forecasting",
+      "category": "残差与不确定性校准",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2605.24911",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "吉林大学 + NTU",
+      "setup": "冻结基础预测器（如 Chronos-Bolt）+ 两阶段训练机会感知门控",
+      "hardware": "实测 NVIDIA T4 / RTX 4090 GPU",
+      "open": "否",
+      "repo": "",
+      "summary": "根据基础预测难度与检索候选增益对样本加权，联合校准聚合预测模块与门控。",
+      "results": [
+        {
+          "ref": "1",
+          "metric": "Bolt，H=64，MSE/MAE",
+          "values": "ETTh1 0.339/0.363\nETTh2 0.235/0.295\nETTm1 0.274/0.309\nETTm2 0.141/0.222\nWeather 0.141/0.178\nElectricity 0.112/0.205\nExchange 0.066/0.176"
+        }
+      ]
+    },
+    {
+      "id": "2605.08217",
+      "name": "Retrieval > Long-Context",
+      "date": "2026-05-06",
+      "title": "Retrieval Mechanisms Surpass Long-Context Scaling in Time Series Forecasting",
+      "category": "冻结基座免训练",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2605.08217",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "印度 NIT Jalandhar",
+      "setup": "固定 720 步窗口 + 选择性检索（RAFT），对比 PatchTST/Chronos/Moirai",
+      "hardware": "单卡云端 GPU 即可",
+      "open": "是",
+      "repo": "https://github.com/RishiAhuja/ahuja2026retrieval",
+      "summary": "揭示长上下文窗口在随机时序上的逆缩放律（3000 步误差恶化超 68%），论证选择性检索优势。",
+      "results": [
+        {
+          "ref": "1–2、A4",
+          "metric": "长上下文研究，MSE",
+          "values": "ETTh1 RAFT H=96/336/720 为 0.379/0.438/0.474；ETTh2 与 Exchange 仅列 PatchTST 窗长 720→3000 对照，分别 0.307→0.533、0.093→0.350"
+        }
+      ]
+    },
+    {
+      "id": "2604.05543",
+      "name": "CRAFT",
+      "date": "2026-04-07",
+      "title": "Channel-wise Retrieval for Multivariate Time Series Forecasting",
+      "category": "细粒度与频域多变量",
+      "status": "作者确认录用",
+      "evidence": "https://arxiv.org/abs/2604.05543",
+      "venue": "ICASSP Oral",
+      "time": "2026-05-04～08",
+      "event": "https://2026.ieeeicassp.org/venue/",
+      "location": "西班牙巴塞罗那",
+      "team": "LG AI Research",
+      "setup": "PyTorch 2.0.1；两阶段通道独立时域剪枝 + 频域排序训练",
+      "hardware": "实测 1× NVIDIA RTX 3090 GPU",
+      "open": "否",
+      "repo": "",
+      "summary": "通道独立两阶段检索（时域稀疏图剪枝 + 频域谱相似度排序）。",
+      "results": [
+        {
+          "ref": "1",
+          "metric": "MSE/MAE",
+          "values": "ETTh1 0.420/0.434\nETTh2 0.340/0.390\nETTm1 0.360/0.383\nETTm2 0.250/0.314\nECL 0.163/0.257\nTraffic 0.412/0.284\nWeather 0.240/0.281"
+        }
+      ]
+    },
+    {
+      "id": "2603.14709",
+      "name": "Cross-RAG",
+      "date": "2026-03-16",
+      "title": "Not All Retrievals are Useful: Cross-Attention for Input-Aware RAG in Time Series Forecasting",
+      "category": "非平稳与检索质量",
+      "status": "作者确认录用",
+      "evidence": "https://arxiv.org/abs/2603.14709",
+      "venue": "KDD MiLeTS Workshop Oral",
+      "time": "2026-08-09～13（大会）",
+      "event": "https://www.kdd.org/conferences",
+      "location": "韩国济州",
+      "team": "LG AI Research",
+      "setup": "冻结 TSFM 骨干 + 训练轻量 query-retrieval 交叉注意力模块",
+      "hardware": "实测 1× NVIDIA L40 GPU（单卡 24G 可跑）",
+      "open": "是",
+      "repo": "https://github.com/seunghan96/cross-rag",
+      "summary": "用 query-retrieval 交叉注意力过滤无关检索样本，消除检索数量 k 增大时的性能退化。",
+      "results": [
+        {
+          "ref": "3",
+          "metric": "MSE/MAE",
+          "values": "ETTh1 0.341/0.367；ETTh2 0.243/0.299；ETTm1 0.290/0.319；ETTm2 0.143/0.224；Weather 0.144/0.178；Electricity 0.112/0.200；Exchange 0.064/0.175"
+        }
+      ]
+    },
+    {
+      "id": "2603.04951",
+      "name": "RAG4CTS",
+      "date": "2026-03-05",
+      "title": "Retrieval-Augmented Generation with Covariate Time Series",
+      "category": "垂直行业落地",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2603.04951",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "清华大学 + 南方航空",
+      "setup": "完全免训练；Apache IoTDB + Chronos-2/Bolt + 分层原生知识库",
+      "hardware": "轻量 GPU 或 CPU 推理（已生产部署）",
+      "open": "是",
+      "repo": "https://github.com/apache/iotdb/tree/research/rag4cts",
+      "summary": "航空 PRSOV 阀门预测性维护，免训练双加权检索，已在南航 Apache IoTDB 生产部署零误报预警。",
+      "results": [
+        {
+          "ref": "2",
+          "metric": "MSE/MAE",
+          "values": "B777L 0.058/0.153；B777R 0.095/0.203；A320L 0.259/0.331；A320R 0.337/0.384"
+        }
+      ]
+    },
+    {
+      "id": "2601.05353",
+      "name": "GlyRAG",
+      "date": "2026-01-08",
+      "title": "GlyRAG: Context-Aware Retrieval-Augmented Framework for Blood Glucose Forecasting",
+      "category": "垂直行业落地",
+      "status": "作者确认录用",
+      "evidence": "https://arxiv.org/abs/2601.05353",
+      "venue": "IEEE JBHI",
+      "time": "未核实卷期",
+      "event": "",
+      "location": "期刊",
+      "team": "亚利桑那州立大学 (ASU)",
+      "setup": "需 GPT-4 或 LLaMA 3.1 生成 CGM 语义 + 冻结骨干微调适配器",
+      "hardware": "实测 NVIDIA A100 GPU（或 API + 单卡）",
+      "open": "否",
+      "repo": "",
+      "summary": "LLM 提取连续血糖形态语义 + 历史发作案例检索，约 85% 预测落在 Clarke A/B 临床可接受区。",
+      "results": [
+        {
+          "ref": "I",
+          "metric": "PatchTST → GlyRAG，RMSE，增加上下文",
+          "values": "Ohio 5 min 4.29→1.97；30 min 13.78→10.61；60 min 23.11→20.22"
+        }
+      ]
+    },
+    {
+      "id": "2510.16695",
+      "name": "Resolution-Aware RAG",
+      "date": "2025-10-19",
+      "title": "Resolution-Aware Retrieval Augmented Zero-Shot Forecasting",
+      "category": "细粒度与频域多变量",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2510.16695",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "UMass Amherst + Microsoft Research",
+      "setup": "多分辨率检索增强零样本 TSFM（无需重训基座）",
+      "hardware": "未明示（单卡 24G GPU 可跑）",
+      "open": "否",
+      "repo": "",
+      "summary": "针对不同采样频率与时间尺度，提出分辨率感知的检索增强零样本时序预测框架。",
+      "results": [
+        {
+          "ref": "2",
+          "metric": "Informer → +Ret → +Dec+Ret，MSE",
+          "values": "ERA5 Pacific North West 19.05 → 17.95 → 17.79"
+        }
+      ]
+    },
+    {
+      "id": "2508.06915",
+      "name": "QuiZSF",
+      "date": "2025-08-09",
+      "title": "QuiZSF: A Retrieval-Augmented Framework for Zero-Shot Time Series Forecasting",
+      "category": "冻结基座免训练",
+      "status": "已发表",
+      "evidence": "https://ir.webis.de/anthology/publications/rec%2Bconf%2Bwww%2BMaZHWW26",
+      "venue": "WWW",
+      "time": "2026-06-29～07-03",
+      "event": "https://www2026.thewebconf.org/attending.html",
+      "location": "阿联酋迪拜（官网列址，虚拟参会）",
+      "team": "中国科学技术大学 (USTC)",
+      "setup": "面向零样本时序预测的检索增强框架 + 公开基准",
+      "hardware": "实测 NVIDIA T4 / A100 40GB GPU",
+      "open": "否",
+      "repo": "",
+      "summary": "结合查询自适应检索与零样本预测机制，提升跨领域泛化能力。",
+      "results": [
+        {
+          "ref": "2",
+          "metric": "QuiZSF-T，平均 MSE",
+          "values": "ETTh1 0.403\nETTh2 0.345\nETTm1 0.395\nETTm2 0.274\nWeather 0.231"
+        }
+      ]
+    },
+    {
+      "id": "2508.04888",
+      "name": "WaterRAF",
+      "date": "2025-08-06",
+      "title": "Retrieval-Augmented Foundation Models for Water Level Prediction in the Everglades",
+      "category": "垂直行业落地",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2508.04888",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "佛罗里达国际大学 (FIU)",
+      "setup": "检索增强基础模型用于湿地水位预测 + 公开水文数据",
+      "hardware": "实测 NVIDIA A100 80GB GPU",
+      "open": "是",
+      "repo": "https://github.com/rahuul2992000/WaterRAF",
+      "summary": "将检索增强基础模型应用于佛罗里达大沼泽地水位预测，显著改善极端水文事件精度。",
+      "results": [
+        {
+          "ref": "2",
+          "metric": "MI-RAF，提前 7，MAE/RMSE",
+          "values": "NP205 0.119/0.211\nP33 0.055/0.103\nG620 0.066/0.125\nNESRS1 0.062/0.117\nNESRS2 0.058/0.111"
+        }
+      ]
+    },
+    {
+      "id": "2506.09114",
+      "name": "TRACE",
+      "date": "2025-06-10",
+      "title": "TRACE: Grounding Time Series in Context for Multimodal Embedding and Retrieval",
+      "category": "多模态事件与生成",
+      "status": "已发表",
+      "evidence": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/03adea6231459e2aab0a68d0aa19793a-Abstract-Conference.html",
+      "venue": "NeurIPS",
+      "time": "2025-12-02～07",
+      "event": "https://neurips.cc/Conferences/2025/Dates",
+      "location": "美国圣迭戈 / 墨西哥城（大会双会场）",
+      "team": "耶鲁大学 + UTRGV",
+      "setup": "训练多模态时序-文本联合嵌入与检索编码器",
+      "hardware": "实测 NVIDIA A100 40GB GPU",
+      "open": "是",
+      "repo": "https://github.com/Graph-and-Geometric-Learning/TRACE-Multimodal-TSEncoder",
+      "summary": "将时序信号与上下文文本对齐到统一多模态嵌入空间，支持跨模态时序检索与预测。",
+      "results": [
+        {
+          "ref": "3",
+          "metric": "Weather H=24，无检索 → 时序+文本，MSE",
+          "values": "Timer-XL 1.055→0.984；Time-MoE 0.903→0.787；Moment 0.816→0.801；TRACE 0.718→0.696"
+        }
+      ]
+    },
+    {
+      "id": "2505.04163",
+      "name": "RAFT",
+      "date": "2025-05-07",
+      "title": "Retrieval Augmented Time Series Forecasting",
+      "category": "冻结基座免训练",
+      "status": "已发表",
+      "evidence": "https://proceedings.mlr.press/v267/han25d.html",
+      "venue": "ICML",
+      "time": "2025-07-13～19",
+      "event": "https://icml.cc/Conferences/2025",
+      "location": "加拿大温哥华",
+      "team": "KAIST + 马克斯·普朗克研究所",
+      "setup": "基于 Time-Series-Library；从训练集直接检索相似历史补丁提供外部归纳偏置",
+      "hardware": "实测 NVIDIA A100 40GB GPU",
+      "open": "是",
+      "repo": "https://github.com/archon159/RAFT",
+      "summary": "2025 年经典检索增强时序预测基线，直接检索历史相似片段及其已知未来作为外部先验。",
+      "results": [
+        {
+          "ref": "1",
+          "metric": "MSE",
+          "values": "ETTh1 0.420\nETTh2 0.359\nETTm1 0.348\nETTm2 0.254\nElectricity 0.160\nExchange 0.441\nIllness 2.097\nSolar 0.231\nTraffic 0.434\nWeather 0.241"
+        }
+      ]
+    },
+    {
+      "id": "2503.07649",
+      "name": "TS-RAG (UConn)",
+      "date": "2025-03-06",
+      "title": "TS-RAG: Retrieval-Augmented Generation based Time Series Foundation Models are Stronger Zero-Shot Forecaster",
+      "category": "冻结基座免训练",
+      "status": "已发表",
+      "evidence": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/eed25c037bc08afcbefab6f7a6b700e0-Abstract-Conference.html",
+      "venue": "NeurIPS",
+      "time": "2025-12-02～07",
+      "event": "https://neurips.cc/Conferences/2025/Dates",
+      "location": "美国圣迭戈 / 墨西哥城（大会双会场）",
+      "team": "康涅狄格大学 + Morgan Stanley + 蚂蚁集团",
+      "setup": "冻结 TSFM (Chronos) + 训练轻量 Adaptive Retrieval Mixer",
+      "hardware": "实测 NVIDIA A6000 GPU",
+      "open": "是",
+      "repo": "https://github.com/UConn-DSIS/TS-RAG",
+      "summary": "2025 年代表性 TSFM+RAG 框架，提出自适应检索混合器（ARM）融合检索历史，显著提升零样本泛化与可解释性。",
+      "results": [
+        {
+          "ref": "1",
+          "metric": "Chronos-Bolt → TS-RAG，MSE",
+          "values": "ETTh1 0.3616 → 0.3557\nETTh2 0.2517 → 0.2451\nETTm1 0.3109 → 0.2906\nETTm2 0.1487 → 0.1466\nWeather 0.1525 → 0.1454\nElectricity 0.1132 → 0.1120\nExchange rate 0.0673 → 0.0627"
+        }
+      ]
+    },
+    {
+      "id": "2502.05878",
+      "name": "FinSeer",
+      "date": "2025-02-09",
+      "title": "Retrieval-augmented Large Language Models for Financial Time Series Forecasting",
+      "category": "垂直行业落地",
+      "status": "预印本",
+      "evidence": "https://arxiv.org/abs/2502.05878",
+      "venue": "未披露",
+      "time": "—",
+      "event": "",
+      "location": "—",
+      "team": "武汉大学 + The Fin AI",
+      "setup": "LLM + 金融指标/历史走势检索器微调（公开股票数据集）",
+      "hardware": "实测 NVIDIA T4 / 80GB GPU",
+      "open": "是",
+      "repo": "https://github.com/The-FinAI/FinSeer",
+      "summary": "面向金融时序预测的检索增强大模型框架，通过 LLM 反馈训练专属金融时序检索器。",
+      "results": [
+        {
+          "ref": "2",
+          "metric": "StockLLM-1B，Acc/MCC",
+          "values": "ACL18 0.517/0.035；BIGDATA22 0.510/0.023；STOCK23 0.542/0.085"
+        }
+      ]
+    },
+    {
+      "id": "2505.11625",
+      "name": "kNN-MTS",
+      "date": "2025-05-16",
+      "title": "Nearest Neighbor Multivariate Time Series Forecasting",
+      "category": "近邻检索",
+      "status": "已发表",
+      "evidence": "https://pubmed.ncbi.nlm.nih.gov/40030262/",
+      "venue": "IEEE TNNLS",
+      "time": "2025-07",
+      "event": "https://pubmed.ncbi.nlm.nih.gov/40030262/",
+      "location": "期刊",
+      "team": "Zhang 等",
+      "setup": "历史表示近邻检索",
+      "hardware": "未核实",
+      "open": "待核",
+      "repo": "",
+      "summary": "利用历史近邻表示增强多变量预测，在交通与用电数据上评估。",
+      "results": [
+        {
+          "ref": "II",
+          "metric": "H=12，MAE/RMSE",
+          "values": "PEMS-BAY 1.74/4.15；PEMS04 18.68/30.69；PEMS07 20.34/34.41；PEMS08 14.11/23.82；Electricity 19.03/44.28"
+        }
+      ]
+    },
+    {
+      "id": "2511.09754",
+      "name": "History Rhymes",
+      "date": "2025-11-12",
+      "title": "History Rhymes: Macro-Contextual Retrieval for Robust Financial Forecasting",
+      "category": "金融",
+      "status": "作者确认录用",
+      "evidence": "https://arxiv.org/abs/2511.09754",
+      "venue": "IEEE BigData",
+      "time": "2025-12-08～11",
+      "event": "https://bigdataieee.org/BigData2025/ImportantDates.html",
+      "location": "中国澳门",
+      "team": "见原文",
+      "setup": "宏观情境检索",
+      "hardware": "未核实",
+      "open": "待核",
+      "repo": "",
+      "summary": "将宏观环境纳入历史样本检索，比较不同股票上的方向预测表现。",
+      "results": [
+        {
+          "ref": "I、III、V",
+          "metric": "α=0.5，纯数值 → 宏观检索，Acc",
+          "values": "2007–2023 交叉验证 0.62→0.61；AAPL 2024 0.48→0.45；XOM 2024 0.46→0.51"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "paper": "2605.24911",
+      "title": "ROAR · Chronos-Bolt",
+      "ref": "表 1",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.362,
+          0.252,
+          0.311,
+          0.149,
+          0.153,
+          0.113,
+          0.067
+        ],
+        "PFRP": [
+          0.361,
+          0.249,
+          0.311,
+          0.149,
+          0.153,
+          0.114,
+          0.068
+        ],
+        "RATL": [
+          0.362,
+          0.251,
+          0.31,
+          0.148,
+          0.152,
+          0.113,
+          0.067
+        ],
+        "RAF": [
+          0.366,
+          0.252,
+          0.306,
+          0.148,
+          0.178,
+          0.118,
+          0.063
+        ],
+        "TS-RAG": [
+          0.359,
+          0.248,
+          0.3,
+          0.147,
+          0.15,
+          0.113,
+          0.067
+        ],
+        "Cross-RAG": [
+          0.344,
+          0.244,
+          0.29,
+          0.146,
+          0.145,
+          0.113,
+          0.07
+        ],
+        "ROAR": [
+          0.339,
+          0.235,
+          0.274,
+          0.141,
+          0.141,
+          0.112,
+          0.066
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "64",
+      "note": "K=10"
+    },
+    {
+      "paper": "2605.24911",
+      "title": "ROAR · Chronos-Bolt",
+      "ref": "表 1",
+      "metric": "MAE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.365,
+          0.299,
+          0.319,
+          0.224,
+          0.183,
+          0.2,
+          0.178
+        ],
+        "PFRP": [
+          0.365,
+          0.299,
+          0.319,
+          0.224,
+          0.184,
+          0.201,
+          0.179
+        ],
+        "RATL": [
+          0.365,
+          0.299,
+          0.318,
+          0.224,
+          0.182,
+          0.2,
+          0.178
+        ],
+        "RAF": [
+          0.371,
+          0.305,
+          0.329,
+          0.228,
+          0.206,
+          0.211,
+          0.172
+        ],
+        "TS-RAG": [
+          0.364,
+          0.299,
+          0.313,
+          0.222,
+          0.181,
+          0.2,
+          0.176
+        ],
+        "Cross-RAG": [
+          0.371,
+          0.302,
+          0.319,
+          0.226,
+          0.18,
+          0.205,
+          0.183
+        ],
+        "ROAR": [
+          0.363,
+          0.295,
+          0.309,
+          0.222,
+          0.178,
+          0.205,
+          0.176
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "64",
+      "note": "K=10"
+    },
+    {
+      "paper": "2603.14709",
+      "title": "Cross-RAG · Chronos-Bolt",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.362,
+          0.252,
+          0.311,
+          0.149,
+          0.153,
+          0.113,
+          0.067
+        ],
+        "TS-RAG": [
+          0.357,
+          0.246,
+          0.298,
+          0.147,
+          0.151,
+          0.112,
+          0.071
+        ],
+        "Cross-RAG": [
+          0.341,
+          0.243,
+          0.29,
+          0.143,
+          0.144,
+          0.112,
+          0.064
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "64",
+      "note": ""
+    },
+    {
+      "paper": "2603.14709",
+      "title": "Cross-RAG · MOMENT",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.392,
+          0.274,
+          0.351,
+          0.17,
+          0.18,
+          0.197,
+          0.098
+        ],
+        "TS-RAG": [
+          0.37,
+          0.272,
+          0.366,
+          0.171,
+          0.164,
+          0.154,
+          0.095
+        ],
+        "Cross-RAG": [
+          0.367,
+          0.269,
+          0.358,
+          0.166,
+          0.157,
+          0.159,
+          0.089
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "64",
+      "note": ""
+    },
+    {
+      "paper": "2608.05571",
+      "title": "Align-RAG · Chronos-Bolt",
+      "ref": "表 1",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "TS-RAG",
+      "data": {
+        "TS-RAG": [
+          0.3556,
+          0.2451,
+          0.2904,
+          0.1465,
+          0.1453,
+          0.0624,
+          0.112
+        ],
+        "Align-RAG": [
+          0.3434,
+          0.2379,
+          0.2671,
+          0.1384,
+          0.1372,
+          0.062,
+          0.1119
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Exchange",
+        "Electricity"
+      ],
+      "L": "512",
+      "H": "64",
+      "note": "TS-RAG 索引"
+    },
+    {
+      "paper": "2608.05571",
+      "title": "Align-RAG · Chronos-Bolt",
+      "ref": "表 1",
+      "metric": "MAE",
+      "kind": "同基座",
+      "base": "TS-RAG",
+      "data": {
+        "TS-RAG": [
+          0.3623,
+          0.2981,
+          0.3113,
+          0.223,
+          0.177,
+          0.1716,
+          0.2003
+        ],
+        "Align-RAG": [
+          0.3612,
+          0.2964,
+          0.3047,
+          0.2188,
+          0.1729,
+          0.1715,
+          0.2018
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Exchange",
+        "Electricity"
+      ],
+      "L": "512",
+      "H": "64",
+      "note": "TS-RAG 索引"
+    },
+    {
+      "paper": "2608.05571",
+      "title": "Align-RAG · Chronos-Bolt",
+      "ref": "表 9",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.3615,
+          0.2516,
+          0.3107,
+          0.1486,
+          0.0671
+        ],
+        "Align-RAG": [
+          0.3461,
+          0.2462,
+          0.2904,
+          0.1441,
+          0.0652
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "64",
+      "note": "自建欧氏索引"
+    },
+    {
+      "paper": "2608.05571",
+      "title": "Align-RAG · Chronos-Bolt",
+      "ref": "表 10",
+      "metric": "MAE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.365,
+          0.2992,
+          0.3183,
+          0.2235,
+          0.1778
+        ],
+        "Align-RAG": [
+          0.3635,
+          0.3006,
+          0.3137,
+          0.2236,
+          0.1762
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "64",
+      "note": "自建欧氏索引"
+    },
+    {
+      "paper": "2608.05571",
+      "title": "Align-RAG · Chronos-Bolt",
+      "ref": "表 9",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.3828,
+          0.2875,
+          0.3308,
+          0.1767,
+          0.0992
+        ],
+        "Align-RAG": [
+          0.3663,
+          0.2807,
+          0.309,
+          0.171,
+          0.097
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "96",
+      "note": "自建欧氏索引"
+    },
+    {
+      "paper": "2608.05571",
+      "title": "Align-RAG · Chronos-Bolt",
+      "ref": "表 10",
+      "metric": "MAE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.3795,
+          0.325,
+          0.3331,
+          0.2447,
+          0.219
+        ],
+        "Align-RAG": [
+          0.3772,
+          0.3257,
+          0.3275,
+          0.2439,
+          0.2163
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "96",
+      "note": "自建欧氏索引"
+    },
+    {
+      "paper": "2608.05571",
+      "title": "Align-RAG · Chronos-Bolt",
+      "ref": "表 9",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.4364,
+          0.3539,
+          0.3836,
+          0.2476,
+          0.1938
+        ],
+        "Align-RAG": [
+          0.4148,
+          0.3403,
+          0.3594,
+          0.2389,
+          0.1914
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "192",
+      "note": "自建欧氏索引"
+    },
+    {
+      "paper": "2608.05571",
+      "title": "Align-RAG · Chronos-Bolt",
+      "ref": "表 10",
+      "metric": "MAE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.4117,
+          0.3688,
+          0.3653,
+          0.2932,
+          0.3138
+        ],
+        "Align-RAG": [
+          0.407,
+          0.3672,
+          0.3584,
+          0.2911,
+          0.3098
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "192",
+      "note": "自建欧氏索引"
+    },
+    {
+      "paper": "2608.14054",
+      "title": "RAEF · MoiraiMoE",
+      "ref": "表 1",
+      "metric": "MASE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          1.0414,
+          1.2,
+          1.1936,
+          0.1734,
+          0.8565,
+          2.9924
+        ],
+        "FT": [
+          0.999,
+          1.1355,
+          1.1833,
+          0.1732,
+          0.841,
+          2.8827
+        ],
+        "RAF": [
+          0.9672,
+          1.0975,
+          1.0251,
+          0.1655,
+          0.8341,
+          2.9066
+        ],
+        "RAEF": [
+          0.8944,
+          0.9872,
+          0.9324,
+          0.1726,
+          0.7381,
+          2.6647
+        ]
+      },
+      "ds": [
+        "ET",
+        "Huawei Cloud",
+        "power",
+        "traffic",
+        "fredMd",
+        "electricityUCI"
+      ],
+      "L": "32",
+      "H": "16",
+      "note": ""
+    },
+    {
+      "paper": "2608.14054",
+      "title": "RAEF · Chronos Bolt",
+      "ref": "表 1",
+      "metric": "MASE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.9284,
+          1.3591
+        ],
+        "RAF": [
+          0.9566,
+          1.2809
+        ],
+        "RAEF": [
+          0.9021,
+          1.1076
+        ]
+      },
+      "ds": [
+        "ET",
+        "Huawei Cloud"
+      ],
+      "L": "32",
+      "H": "16",
+      "note": ""
+    },
+    {
+      "paper": "2608.14054",
+      "title": "RAEF · Chronos T5",
+      "ref": "表 1",
+      "metric": "MASE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.9816,
+          1.097
+        ],
+        "RAF": [
+          0.9601,
+          1.0244
+        ],
+        "RAEF": [
+          0.8999,
+          0.8585
+        ]
+      },
+      "ds": [
+        "ET",
+        "Huawei Cloud"
+      ],
+      "L": "32",
+      "H": "16",
+      "note": ""
+    },
+    {
+      "paper": "2608.14054",
+      "title": "RAEF · MoiraiMoE",
+      "ref": "表 1",
+      "metric": "MASE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.9389,
+          1.0168,
+          0.9729,
+          0.1578,
+          0.7451,
+          2.6482
+        ],
+        "FT": [
+          0.9111,
+          1.0313,
+          0.9702,
+          0.1587,
+          0.704,
+          2.3876
+        ],
+        "RAF": [
+          0.9452,
+          0.9907,
+          1.0002,
+          0.1547,
+          0.7143,
+          2.5151
+        ],
+        "RAEF": [
+          0.859,
+          0.8876,
+          0.9814,
+          0.1625,
+          0.6112,
+          2.0586
+        ]
+      },
+      "ds": [
+        "ET",
+        "Huawei Cloud",
+        "power",
+        "traffic",
+        "fredMd",
+        "electricityUCI"
+      ],
+      "L": "64",
+      "H": "16",
+      "note": ""
+    },
+    {
+      "paper": "2608.14054",
+      "title": "RAEF · Chronos Bolt",
+      "ref": "表 1",
+      "metric": "MASE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.8797,
+          1.2519
+        ],
+        "RAF": [
+          0.9124,
+          1.2256
+        ],
+        "RAEF": [
+          0.8555,
+          1.2058
+        ]
+      },
+      "ds": [
+        "ET",
+        "Huawei Cloud"
+      ],
+      "L": "64",
+      "H": "16",
+      "note": ""
+    },
+    {
+      "paper": "2608.14054",
+      "title": "RAEF · Chronos T5",
+      "ref": "表 1",
+      "metric": "MASE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.9021,
+          0.8871
+        ],
+        "RAF": [
+          0.9207,
+          0.9259
+        ],
+        "RAEF": [
+          0.8685,
+          0.8153
+        ]
+      },
+      "ds": [
+        "ET",
+        "Huawei Cloud"
+      ],
+      "L": "64",
+      "H": "16",
+      "note": ""
+    },
+    {
+      "paper": "2608.14054",
+      "title": "RAEF · MoiraiMoE",
+      "ref": "表 1",
+      "metric": "MASE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.8689,
+          0.9986,
+          0.921,
+          0.1576,
+          0.9076,
+          2.4884
+        ],
+        "FT": [
+          0.8548,
+          0.9434,
+          0.9179,
+          0.1581,
+          0.8829,
+          2.4167
+        ],
+        "RAF": [
+          0.8623,
+          0.966,
+          0.905,
+          0.1571,
+          0.8965,
+          2.5585
+        ],
+        "RAEF": [
+          0.7962,
+          0.8632,
+          0.9099,
+          0.1595,
+          0.7749,
+          1.9808
+        ]
+      },
+      "ds": [
+        "ET",
+        "Huawei Cloud",
+        "power",
+        "traffic",
+        "fredMd",
+        "electricityUCI"
+      ],
+      "L": "128",
+      "H": "16",
+      "note": ""
+    },
+    {
+      "paper": "2608.14054",
+      "title": "RAEF · Chronos Bolt",
+      "ref": "表 1",
+      "metric": "MASE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.7561,
+          1.263
+        ],
+        "RAF": [
+          0.7983,
+          1.1472
+        ],
+        "RAEF": [
+          0.7645,
+          0.9955
+        ]
+      },
+      "ds": [
+        "ET",
+        "Huawei Cloud"
+      ],
+      "L": "128",
+      "H": "16",
+      "note": ""
+    },
+    {
+      "paper": "2608.14054",
+      "title": "RAEF · Chronos T5",
+      "ref": "表 1",
+      "metric": "MASE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.7798,
+          0.9371
+        ],
+        "RAF": [
+          0.7881,
+          0.9004
+        ],
+        "RAEF": [
+          0.7609,
+          0.7197
+        ]
+      },
+      "ds": [
+        "ET",
+        "Huawei Cloud"
+      ],
+      "L": "128",
+      "H": "16",
+      "note": ""
+    },
+    {
+      "paper": "2610.04827",
+      "title": "GRAM · Sundial",
+      "ref": "表 1",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.397,
+          0.343,
+          0.366,
+          0.275,
+          0.148,
+          0.244,
+          0.558
+        ],
+        "GRAM": [
+          0.389,
+          0.339,
+          0.36,
+          0.264,
+          0.147,
+          0.236,
+          0.439
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Weather",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.04827",
+      "title": "GRAM · Sundial",
+      "ref": "表 1",
+      "metric": "MAE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.412,
+          0.383,
+          0.37,
+          0.321,
+          0.243,
+          0.275,
+          0.499
+        ],
+        "GRAM": [
+          0.408,
+          0.379,
+          0.367,
+          0.313,
+          0.242,
+          0.269,
+          0.44
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Weather",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.04827",
+      "title": "GRAM · Chronos",
+      "ref": "表 1",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.448,
+          0.367,
+          0.421,
+          0.291,
+          0.159,
+          0.263,
+          0.371
+        ],
+        "GRAM": [
+          0.436,
+          0.362,
+          0.411,
+          0.287,
+          0.159,
+          0.257,
+          0.358
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Weather",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.04827",
+      "title": "GRAM · Chronos",
+      "ref": "表 1",
+      "metric": "MAE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.418,
+          0.38,
+          0.383,
+          0.317,
+          0.244,
+          0.276,
+          0.412
+        ],
+        "GRAM": [
+          0.414,
+          0.377,
+          0.379,
+          0.315,
+          0.244,
+          0.273,
+          0.402
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Weather",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.04827",
+      "title": "GRAM · TimesFM",
+      "ref": "表 1",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.421,
+          0.372,
+          0.381,
+          0.291,
+          0.164,
+          0.263,
+          0.404
+        ],
+        "GRAM": [
+          0.417,
+          0.369,
+          0.378,
+          0.285,
+          0.164,
+          0.253,
+          0.379
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Weather",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.04827",
+      "title": "GRAM · TimesFM",
+      "ref": "表 1",
+      "metric": "MAE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.409,
+          0.388,
+          0.372,
+          0.318,
+          0.249,
+          0.268,
+          0.42
+        ],
+        "GRAM": [
+          0.407,
+          0.385,
+          0.37,
+          0.315,
+          0.249,
+          0.264,
+          0.41
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Weather",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.04827",
+      "title": "GRAM · Moirai",
+      "ref": "表 1",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.62,
+          0.451,
+          0.74,
+          0.404,
+          0.52,
+          0.374,
+          0.601
+        ],
+        "GRAM": [
+          0.53,
+          0.405,
+          0.617,
+          0.344,
+          0.391,
+          0.315,
+          0.463
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Weather",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.04827",
+      "title": "GRAM · Moirai",
+      "ref": "表 1",
+      "metric": "MAE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.504,
+          0.438,
+          0.523,
+          0.388,
+          0.446,
+          0.333,
+          0.488
+        ],
+        "GRAM": [
+          0.473,
+          0.415,
+          0.485,
+          0.36,
+          0.407,
+          0.31,
+          0.443
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Weather",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2609.03937",
+      "title": "RATL · iTransformer",
+      "ref": "表 2",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.387,
+          0.304,
+          0.349,
+          0.185,
+          0.088,
+          0.176,
+          0.148,
+          0.207,
+          0.4
+        ],
+        "RATL": [
+          0.377,
+          0.297,
+          0.327,
+          0.178,
+          0.088,
+          0.165,
+          0.134,
+          0.2,
+          0.377
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange",
+        "Weather",
+        "Electricity",
+        "Solar",
+        "Traffic"
+      ],
+      "L": "96",
+      "H": "96",
+      "note": ""
+    },
+    {
+      "paper": "2609.03937",
+      "title": "RATL · iTransformer",
+      "ref": "表 2",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.439,
+          0.38,
+          0.384,
+          0.252,
+          0.179,
+          0.226,
+          0.161,
+          0.242,
+          0.418
+        ],
+        "RATL": [
+          0.429,
+          0.373,
+          0.362,
+          0.247,
+          0.178,
+          0.216,
+          0.15,
+          0.228,
+          0.398
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange",
+        "Weather",
+        "Electricity",
+        "Solar",
+        "Traffic"
+      ],
+      "L": "96",
+      "H": "192",
+      "note": ""
+    },
+    {
+      "paper": "2609.03937",
+      "title": "RATL · iTransformer",
+      "ref": "表 2",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.48,
+          0.421,
+          0.42,
+          0.316,
+          0.329,
+          0.282,
+          0.176,
+          0.255,
+          0.433
+        ],
+        "RATL": [
+          0.466,
+          0.414,
+          0.399,
+          0.309,
+          0.338,
+          0.274,
+          0.163,
+          0.234,
+          0.412
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange",
+        "Weather",
+        "Electricity",
+        "Solar",
+        "Traffic"
+      ],
+      "L": "96",
+      "H": "336",
+      "note": ""
+    },
+    {
+      "paper": "2609.03937",
+      "title": "RATL · iTransformer",
+      "ref": "表 2",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.491,
+          0.422,
+          0.481,
+          0.413,
+          0.859,
+          0.358,
+          0.214,
+          0.253,
+          0.466
+        ],
+        "RATL": [
+          0.47,
+          0.422,
+          0.463,
+          0.409,
+          0.929,
+          0.353,
+          0.192,
+          0.232,
+          0.444
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange",
+        "Weather",
+        "Electricity",
+        "Solar",
+        "Traffic"
+      ],
+      "L": "96",
+      "H": "720",
+      "note": ""
+    },
+    {
+      "paper": "2609.03937",
+      "title": "RATL · iTransformer",
+      "ref": "表 2",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.067,
+          0.081,
+          0.063,
+          0.084
+        ],
+        "RATL": [
+          0.06,
+          0.068,
+          0.054,
+          0.072
+        ]
+      },
+      "ds": [
+        "PEMS03",
+        "PEMS04",
+        "PEMS07",
+        "PEMS08"
+      ],
+      "L": "96",
+      "H": "12",
+      "note": ""
+    },
+    {
+      "paper": "2609.03937",
+      "title": "RATL · iTransformer",
+      "ref": "表 2",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.096,
+          0.101,
+          0.085,
+          0.123
+        ],
+        "RATL": [
+          0.078,
+          0.078,
+          0.065,
+          0.096
+        ]
+      },
+      "ds": [
+        "PEMS03",
+        "PEMS04",
+        "PEMS07",
+        "PEMS08"
+      ],
+      "L": "96",
+      "H": "24",
+      "note": ""
+    },
+    {
+      "paper": "2609.03937",
+      "title": "RATL · iTransformer",
+      "ref": "表 2",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.132,
+          0.118,
+          0.104,
+          0.188
+        ],
+        "RATL": [
+          0.099,
+          0.09,
+          0.074,
+          0.129
+        ]
+      },
+      "ds": [
+        "PEMS03",
+        "PEMS04",
+        "PEMS07",
+        "PEMS08"
+      ],
+      "L": "96",
+      "H": "36",
+      "note": ""
+    },
+    {
+      "paper": "2609.03937",
+      "title": "RATL · iTransformer",
+      "ref": "表 2",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.164,
+          0.134,
+          0.121,
+          0.212
+        ],
+        "RATL": [
+          0.119,
+          0.099,
+          0.083,
+          0.149
+        ]
+      },
+      "ds": [
+        "PEMS03",
+        "PEMS04",
+        "PEMS07",
+        "PEMS08"
+      ],
+      "L": "96",
+      "H": "48",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · MLP",
+      "ref": "表 1",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.449,
+          0.374,
+          0.383,
+          0.279,
+          0.258,
+          0.19,
+          0.459
+        ],
+        "FreshCast": [
+          0.404,
+          0.368,
+          0.328,
+          0.25,
+          0.222,
+          0.158,
+          0.393
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "96",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · MLP",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.43,
+          0.373,
+          0.362,
+          0.267,
+          0.234,
+          0.162,
+          0.397
+        ],
+        "FreshCast": [
+          0.404,
+          0.361,
+          0.33,
+          0.249,
+          0.218,
+          0.155,
+          0.384
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "336",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · MLP",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.441,
+          0.362,
+          0.36,
+          0.266,
+          0.234,
+          0.16,
+          0.391
+        ],
+        "FreshCast": [
+          0.403,
+          0.357,
+          0.334,
+          0.248,
+          0.221,
+          0.154,
+          0.384
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · DLinear",
+      "ref": "表 1",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.462,
+          0.56,
+          0.403,
+          0.347,
+          0.267,
+          0.21,
+          0.626
+        ],
+        "FreshCast": [
+          0.443,
+          0.373,
+          0.339,
+          0.251,
+          0.226,
+          0.159,
+          0.4
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "96",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · DLinear",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.427,
+          0.476,
+          0.358,
+          0.287,
+          0.245,
+          0.167,
+          0.45
+        ],
+        "FreshCast": [
+          0.424,
+          0.369,
+          0.339,
+          0.247,
+          0.223,
+          0.156,
+          0.398
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "336",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · DLinear",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.442,
+          0.552,
+          0.357,
+          0.269,
+          0.237,
+          0.16,
+          0.443
+        ],
+        "FreshCast": [
+          0.426,
+          0.363,
+          0.341,
+          0.245,
+          0.224,
+          0.155,
+          0.396
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · PatchTST",
+      "ref": "表 1",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.461,
+          0.381,
+          0.383,
+          0.285,
+          0.262,
+          0.2,
+          0.492
+        ],
+        "FreshCast": [
+          0.404,
+          0.375,
+          0.329,
+          0.251,
+          0.223,
+          0.159,
+          0.397
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "96",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · PatchTST",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.425,
+          0.344,
+          0.352,
+          0.257,
+          0.23,
+          0.163,
+          0.41
+        ],
+        "FreshCast": [
+          0.408,
+          0.344,
+          0.328,
+          0.246,
+          0.217,
+          0.156,
+          0.39
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "336",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · iTransformer",
+      "ref": "表 1",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.472,
+          0.387,
+          0.413,
+          0.29,
+          0.27,
+          0.175,
+          0.424
+        ],
+        "FreshCast": [
+          0.406,
+          0.376,
+          0.335,
+          0.252,
+          0.225,
+          0.153,
+          0.384
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "96",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · iTransformer",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.463,
+          0.376,
+          0.37,
+          0.279,
+          0.239,
+          0.163,
+          0.392
+        ],
+        "FreshCast": [
+          0.412,
+          0.36,
+          0.333,
+          0.249,
+          0.22,
+          0.151,
+          0.378
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "336",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · iTransformer",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.485,
+          0.386,
+          0.375,
+          0.288,
+          0.237,
+          0.163,
+          0.387
+        ],
+        "FreshCast": [
+          0.41,
+          0.365,
+          0.334,
+          0.25,
+          0.222,
+          0.151,
+          0.376
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · CycleNet",
+      "ref": "表 1",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.45,
+          0.378,
+          0.38,
+          0.27,
+          0.246,
+          0.168,
+          0.484
+        ],
+        "FreshCast": [
+          0.404,
+          0.373,
+          0.328,
+          0.248,
+          0.22,
+          0.155,
+          0.393
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "96",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · CycleNet",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.439,
+          0.374,
+          0.362,
+          0.27,
+          0.226,
+          0.158,
+          0.413
+        ],
+        "FreshCast": [
+          0.412,
+          0.362,
+          0.329,
+          0.25,
+          0.215,
+          0.153,
+          0.387
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "336",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · CycleNet",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.44,
+          0.367,
+          0.362,
+          0.263,
+          0.224,
+          0.157,
+          0.4
+        ],
+        "FreshCast": [
+          0.401,
+          0.359,
+          0.332,
+          0.248,
+          0.217,
+          0.153,
+          0.386
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · TQNet",
+      "ref": "表 1",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.444,
+          0.378,
+          0.378,
+          0.278,
+          0.242,
+          0.165,
+          0.445
+        ],
+        "FreshCast": [
+          0.404,
+          0.373,
+          0.329,
+          0.249,
+          0.22,
+          0.15,
+          0.389
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "96",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · TQNet",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.427,
+          0.362,
+          0.357,
+          0.262,
+          0.232,
+          0.165,
+          0.411
+        ],
+        "FreshCast": [
+          0.407,
+          0.353,
+          0.33,
+          0.246,
+          0.217,
+          0.153,
+          0.385
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "336",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · TQNet",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.442,
+          0.365,
+          0.361,
+          0.264,
+          0.238,
+          0.167,
+          0.418
+        ],
+        "FreshCast": [
+          0.401,
+          0.353,
+          0.332,
+          0.247,
+          0.223,
+          0.155,
+          0.394
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · XLinear",
+      "ref": "表 1",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.433,
+          0.372,
+          0.374,
+          0.272,
+          0.238,
+          0.172,
+          0.465
+        ],
+        "FreshCast": [
+          0.402,
+          0.37,
+          0.329,
+          0.249,
+          0.217,
+          0.154,
+          0.394
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "96",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · XLinear",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.427,
+          0.351,
+          0.346,
+          0.258,
+          0.225,
+          0.166,
+          0.416
+        ],
+        "FreshCast": [
+          0.408,
+          0.35,
+          0.327,
+          0.246,
+          0.215,
+          0.156,
+          0.39
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "336",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · XLinear",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.431,
+          0.355,
+          0.348,
+          0.258,
+          0.228,
+          0.157,
+          0.406
+        ],
+        "FreshCast": [
+          0.402,
+          0.354,
+          0.33,
+          0.247,
+          0.22,
+          0.15,
+          0.389
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · MixLinear",
+      "ref": "表 1",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.447,
+          0.384,
+          0.422,
+          0.288,
+          0.275,
+          0.224,
+          0.637
+        ],
+        "FreshCast": [
+          0.4,
+          0.379,
+          0.333,
+          0.254,
+          0.226,
+          0.16,
+          0.4
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "96",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · MixLinear",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.414,
+          0.349,
+          0.377,
+          0.26,
+          0.25,
+          0.178,
+          0.44
+        ],
+        "FreshCast": [
+          0.398,
+          0.349,
+          0.333,
+          0.248,
+          0.224,
+          0.159,
+          0.399
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "336",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · MixLinear",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.404,
+          0.341,
+          0.379,
+          0.257,
+          0.241,
+          0.171,
+          0.417
+        ],
+        "FreshCast": [
+          0.392,
+          0.343,
+          0.335,
+          0.247,
+          0.224,
+          0.159,
+          0.396
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · TimeBase",
+      "ref": "表 1",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.463,
+          0.405,
+          0.427,
+          0.291,
+          0.253,
+          0.227,
+          0.681
+        ],
+        "FreshCast": [
+          0.402,
+          0.386,
+          0.334,
+          0.254,
+          0.222,
+          0.16,
+          0.4
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "96",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · TimeBase",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.409,
+          0.358,
+          0.368,
+          0.259,
+          0.225,
+          0.177,
+          0.447
+        ],
+        "FreshCast": [
+          0.399,
+          0.355,
+          0.331,
+          0.248,
+          0.216,
+          0.159,
+          0.399
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "336",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · TimeBase",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.411,
+          0.358,
+          0.363,
+          0.252,
+          0.219,
+          0.169,
+          0.419
+        ],
+        "FreshCast": [
+          0.402,
+          0.355,
+          0.334,
+          0.246,
+          0.215,
+          0.158,
+          0.396
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · CMoS",
+      "ref": "表 1",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.475,
+          0.394,
+          0.401,
+          0.286,
+          0.253,
+          0.203,
+          0.552
+        ],
+        "FreshCast": [
+          0.399,
+          0.376,
+          0.332,
+          0.253,
+          0.223,
+          0.16,
+          0.399
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "96",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · CMoS",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.416,
+          0.352,
+          0.353,
+          0.26,
+          0.227,
+          0.167,
+          0.424
+        ],
+        "FreshCast": [
+          0.399,
+          0.352,
+          0.328,
+          0.249,
+          0.217,
+          0.158,
+          0.395
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "336",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · CMoS",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.419,
+          0.35,
+          0.36,
+          0.258,
+          0.223,
+          0.161,
+          0.412
+        ],
+        "FreshCast": [
+          0.399,
+          0.352,
+          0.332,
+          0.249,
+          0.217,
+          0.156,
+          0.394
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · Chronos-Bolt",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.448,
+          0.367,
+          0.421,
+          0.291,
+          0.263,
+          0.159,
+          0.435
+        ],
+        "FreshCast": [
+          0.423,
+          0.361,
+          0.344,
+          0.256,
+          0.218,
+          0.152,
+          0.387
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "512",
+      "H": "四跨度均值",
+      "note": "零样本"
+    },
+    {
+      "paper": "2610.07834",
+      "title": "FreshCast · Sundial",
+      "ref": "表 5",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.402,
+          0.344,
+          0.371,
+          0.277,
+          0.243,
+          0.148,
+          0.46
+        ],
+        "FreshCast": [
+          0.392,
+          0.345,
+          0.331,
+          0.252,
+          0.219,
+          0.144,
+          0.393
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "512",
+      "H": "四跨度均值",
+      "note": "零样本"
+    },
+    {
+      "paper": "2606.19412",
+      "title": "SpecReTF · TimeMixer",
+      "ref": "表 2",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.447,
+          0.364,
+          0.381,
+          0.275,
+          0.232
+        ],
+        "TimeRe": [
+          0.44,
+          0.343,
+          0.361,
+          0.288,
+          0.23
+        ],
+        "SpecRe": [
+          0.431,
+          0.342,
+          0.355,
+          0.283,
+          0.23
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather"
+      ],
+      "L": "720",
+      "H": "四跨度均值",
+      "note": "时域与频域检索"
+    },
+    {
+      "paper": "2606.19412",
+      "title": "SpecReTF · TimesNet",
+      "ref": "表 2",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.752,
+          0.562,
+          0.383,
+          0.312,
+          0.254
+        ],
+        "TimeRe": [
+          0.706,
+          0.536,
+          0.374,
+          0.315,
+          0.252
+        ],
+        "SpecRe": [
+          0.654,
+          0.511,
+          0.371,
+          0.311,
+          0.247
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather"
+      ],
+      "L": "720",
+      "H": "四跨度均值",
+      "note": "时域与频域检索"
+    },
+    {
+      "paper": "2503.07649",
+      "title": "TS-RAG · Chronos-Bolt",
+      "ref": "表 1",
+      "metric": "MSE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.3616,
+          0.2517,
+          0.3109,
+          0.1487,
+          0.1525,
+          0.1132,
+          0.0673
+        ],
+        "TS-RAG": [
+          0.3557,
+          0.2451,
+          0.2906,
+          0.1466,
+          0.1454,
+          0.112,
+          0.0627
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "64",
+      "note": "原论文零样本"
+    },
+    {
+      "paper": "2503.07649",
+      "title": "TS-RAG · Chronos-Bolt",
+      "ref": "表 1",
+      "metric": "MAE",
+      "kind": "同基座",
+      "base": "Base",
+      "data": {
+        "Base": [
+          0.365,
+          0.2992,
+          0.3185,
+          0.2236,
+          0.1825,
+          0.2004,
+          0.178
+        ],
+        "TS-RAG": [
+          0.3624,
+          0.2982,
+          0.3114,
+          0.2231,
+          0.1771,
+          0.2002,
+          0.1718
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Weather",
+        "Electricity",
+        "Exchange"
+      ],
+      "L": "512",
+      "H": "64",
+      "note": "原论文零样本"
+    },
+    {
+      "paper": "2606.04135",
+      "title": "SARAF · 原文方法对比",
+      "ref": "表 4",
+      "metric": "MSE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "SARAF": [
+          0.371,
+          0.271,
+          0.297,
+          0.16,
+          0.085,
+          0.182,
+          0.13,
+          0.371
+        ],
+        "RAFT": [
+          0.366,
+          0.278,
+          0.303,
+          0.164,
+          0.09,
+          0.188,
+          0.131,
+          0.376
+        ],
+        "DUET": [
+          0.382,
+          0.307,
+          0.297,
+          0.165,
+          0.098,
+          0.183,
+          0.132,
+          0.346
+        ],
+        "TimeMixer": [
+          0.408,
+          0.31,
+          0.326,
+          0.169,
+          0.092,
+          0.193,
+          0.135,
+          0.462
+        ],
+        "CycleNet": [
+          0.396,
+          0.283,
+          0.323,
+          0.173,
+          0.091,
+          0.203,
+          0.13,
+          0.386
+        ],
+        "PatchTST": [
+          0.539,
+          0.385,
+          0.523,
+          0.272,
+          0.137,
+          0.167,
+          0.131,
+          0.367
+        ],
+        "DLinear": [
+          0.418,
+          0.391,
+          0.352,
+          0.21,
+          0.088,
+          0.191,
+          0.128,
+          0.379
+        ],
+        "TimesNet": [
+          0.858,
+          0.438,
+          0.857,
+          0.351,
+          0.233,
+          0.174,
+          0.181,
+          0.601
+        ],
+        "Stationary": [
+          0.553,
+          0.399,
+          0.517,
+          0.328,
+          0.688,
+          0.623,
+          0.247,
+          0.654
+        ],
+        "Autoformer": [
+          0.533,
+          0.328,
+          0.412,
+          0.235,
+          0.237,
+          0.178,
+          0.183,
+          0.626
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange",
+        "Solar",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "96",
+      "note": ""
+    },
+    {
+      "paper": "2606.04135",
+      "title": "SARAF · 原文方法对比",
+      "ref": "表 4",
+      "metric": "MAE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "SARAF": [
+          0.399,
+          0.335,
+          0.348,
+          0.252,
+          0.202,
+          0.244,
+          0.228,
+          0.267
+        ],
+        "RAFT": [
+          0.396,
+          0.345,
+          0.35,
+          0.256,
+          0.207,
+          0.239,
+          0.229,
+          0.269
+        ],
+        "DUET": [
+          0.407,
+          0.369,
+          0.351,
+          0.254,
+          0.224,
+          0.237,
+          0.224,
+          0.232
+        ],
+        "TimeMixer": [
+          0.429,
+          0.374,
+          0.369,
+          0.261,
+          0.219,
+          0.257,
+          0.237,
+          0.285
+        ],
+        "CycleNet": [
+          0.418,
+          0.344,
+          0.363,
+          0.266,
+          0.212,
+          0.271,
+          0.226,
+          0.273
+        ],
+        "PatchTST": [
+          0.513,
+          0.428,
+          0.487,
+          0.335,
+          0.271,
+          0.229,
+          0.225,
+          0.251
+        ],
+        "DLinear": [
+          0.444,
+          0.436,
+          0.391,
+          0.296,
+          0.211,
+          0.258,
+          0.227,
+          0.266
+        ],
+        "TimesNet": [
+          0.667,
+          0.463,
+          0.635,
+          0.388,
+          0.334,
+          0.26,
+          0.288,
+          0.322
+        ],
+        "Stationary": [
+          0.536,
+          0.444,
+          0.489,
+          0.387,
+          0.644,
+          0.594,
+          0.352,
+          0.402
+        ],
+        "Autoformer": [
+          0.522,
+          0.387,
+          0.423,
+          0.329,
+          0.356,
+          0.229,
+          0.287,
+          0.345
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange",
+        "Solar",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "96",
+      "note": ""
+    },
+    {
+      "paper": "2606.04135",
+      "title": "SARAF · 原文方法对比",
+      "ref": "表 4",
+      "metric": "MSE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "SARAF": [
+          0.404,
+          0.331,
+          0.331,
+          0.215,
+          0.186,
+          0.204,
+          0.143,
+          0.385
+        ],
+        "RAFT": [
+          0.403,
+          0.347,
+          0.327,
+          0.22,
+          0.201,
+          0.206,
+          0.147,
+          0.391
+        ],
+        "DUET": [
+          0.421,
+          0.352,
+          0.33,
+          0.223,
+          0.206,
+          0.191,
+          0.159,
+          0.365
+        ],
+        "TimeMixer": [
+          0.435,
+          0.353,
+          0.358,
+          0.231,
+          0.205,
+          0.223,
+          0.156,
+          0.473
+        ],
+        "CycleNet": [
+          0.435,
+          0.35,
+          0.349,
+          0.226,
+          0.184,
+          0.22,
+          0.145,
+          0.398
+        ],
+        "PatchTST": [
+          0.611,
+          0.408,
+          0.479,
+          0.308,
+          0.209,
+          0.183,
+          0.147,
+          0.387
+        ],
+        "DLinear": [
+          0.461,
+          0.447,
+          0.375,
+          0.259,
+          0.177,
+          0.211,
+          0.141,
+          0.389
+        ],
+        "TimesNet": [
+          0.915,
+          0.477,
+          0.925,
+          0.397,
+          0.41,
+          0.194,
+          0.193,
+          0.604
+        ],
+        "Stationary": [
+          0.509,
+          0.416,
+          0.533,
+          0.33,
+          0.855,
+          0.805,
+          0.234,
+          0.665
+        ],
+        "Autoformer": [
+          0.58,
+          0.378,
+          0.476,
+          0.324,
+          0.393,
+          0.208,
+          0.192,
+          0.637
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange",
+        "Solar",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "192",
+      "note": ""
+    },
+    {
+      "paper": "2606.04135",
+      "title": "SARAF · 原文方法对比",
+      "ref": "表 4",
+      "metric": "MAE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "SARAF": [
+          0.42,
+          0.378,
+          0.37,
+          0.292,
+          0.304,
+          0.254,
+          0.241,
+          0.274
+        ],
+        "RAFT": [
+          0.419,
+          0.393,
+          0.365,
+          0.296,
+          0.317,
+          0.252,
+          0.243,
+          0.277
+        ],
+        "DUET": [
+          0.439,
+          0.397,
+          0.371,
+          0.294,
+          0.329,
+          0.237,
+          0.248,
+          0.241
+        ],
+        "TimeMixer": [
+          0.444,
+          0.398,
+          0.389,
+          0.304,
+          0.326,
+          0.265,
+          0.256,
+          0.296
+        ],
+        "CycleNet": [
+          0.444,
+          0.391,
+          0.378,
+          0.302,
+          0.305,
+          0.283,
+          0.24,
+          0.276
+        ],
+        "PatchTST": [
+          0.551,
+          0.443,
+          0.453,
+          0.353,
+          0.332,
+          0.244,
+          0.242,
+          0.278
+        ],
+        "DLinear": [
+          0.471,
+          0.469,
+          0.406,
+          0.326,
+          0.307,
+          0.273,
+          0.241,
+          0.271
+        ],
+        "TimesNet": [
+          0.683,
+          0.486,
+          0.664,
+          0.412,
+          0.434,
+          0.273,
+          0.296,
+          0.324
+        ],
+        "Stationary": [
+          0.507,
+          0.455,
+          0.497,
+          0.382,
+          0.724,
+          0.629,
+          0.342,
+          0.41
+        ],
+        "Autoformer": [
+          0.545,
+          0.419,
+          0.455,
+          0.37,
+          0.47,
+          0.279,
+          0.296,
+          0.353
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange",
+        "Solar",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "192",
+      "note": ""
+    },
+    {
+      "paper": "2606.04135",
+      "title": "SARAF · 原文方法对比",
+      "ref": "表 4",
+      "metric": "MSE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "SARAF": [
+          0.435,
+          0.359,
+          0.357,
+          0.268,
+          0.349,
+          0.216,
+          0.16,
+          0.398
+        ],
+        "RAFT": [
+          0.437,
+          0.374,
+          0.353,
+          0.275,
+          0.377,
+          0.22,
+          0.16,
+          0.402
+        ],
+        "DUET": [
+          0.44,
+          0.375,
+          0.358,
+          0.279,
+          0.371,
+          0.206,
+          0.168,
+          0.38
+        ],
+        "TimeMixer": [
+          0.464,
+          0.381,
+          0.383,
+          0.283,
+          0.37,
+          0.234,
+          0.17,
+          0.498
+        ],
+        "CycleNet": [
+          0.468,
+          0.377,
+          0.378,
+          0.276,
+          0.361,
+          0.232,
+          0.161,
+          0.412
+        ],
+        "PatchTST": [
+          0.675,
+          0.422,
+          0.568,
+          0.347,
+          0.351,
+          0.197,
+          0.163,
+          0.398
+        ],
+        "DLinear": [
+          0.527,
+          0.422,
+          0.408,
+          0.307,
+          0.369,
+          0.228,
+          0.158,
+          0.403
+        ],
+        "TimesNet": [
+          0.892,
+          0.507,
+          0.903,
+          0.432,
+          0.612,
+          0.222,
+          0.205,
+          0.626
+        ],
+        "Stationary": [
+          0.564,
+          0.439,
+          0.557,
+          0.369,
+          1,
+          0.701,
+          0.229,
+          0.707
+        ],
+        "Autoformer": [
+          0.627,
+          0.391,
+          0.556,
+          0.394,
+          0.618,
+          0.21,
+          0.197,
+          0.641
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange",
+        "Solar",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "336",
+      "note": ""
+    },
+    {
+      "paper": "2606.04135",
+      "title": "SARAF · 原文方法对比",
+      "ref": "表 4",
+      "metric": "MAE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "SARAF": [
+          0.447,
+          0.408,
+          0.386,
+          0.329,
+          0.426,
+          0.263,
+          0.26,
+          0.282
+        ],
+        "RAFT": [
+          0.443,
+          0.423,
+          0.381,
+          0.335,
+          0.445,
+          0.261,
+          0.257,
+          0.281
+        ],
+        "DUET": [
+          0.453,
+          0.416,
+          0.388,
+          0.331,
+          0.446,
+          0.255,
+          0.26,
+          0.248
+        ],
+        "TimeMixer": [
+          0.462,
+          0.418,
+          0.406,
+          0.338,
+          0.442,
+          0.275,
+          0.271,
+          0.296
+        ],
+        "CycleNet": [
+          0.465,
+          0.415,
+          0.395,
+          0.335,
+          0.438,
+          0.294,
+          0.257,
+          0.284
+        ],
+        "PatchTST": [
+          0.582,
+          0.451,
+          0.494,
+          0.383,
+          0.44,
+          0.253,
+          0.258,
+          0.271
+        ],
+        "DLinear": [
+          0.506,
+          0.454,
+          0.428,
+          0.358,
+          0.456,
+          0.288,
+          0.259,
+          0.279
+        ],
+        "TimesNet": [
+          0.672,
+          0.503,
+          0.636,
+          0.433,
+          0.543,
+          0.289,
+          0.305,
+          0.337
+        ],
+        "Stationary": [
+          0.553,
+          0.473,
+          0.509,
+          0.41,
+          0.785,
+          0.627,
+          0.337,
+          0.445
+        ],
+        "Autoformer": [
+          0.575,
+          0.432,
+          0.523,
+          0.419,
+          0.596,
+          0.259,
+          0.299,
+          0.356
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange",
+        "Solar",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "336",
+      "note": ""
+    },
+    {
+      "paper": "2606.04135",
+      "title": "SARAF · 原文方法对比",
+      "ref": "表 4",
+      "metric": "MSE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "SARAF": [
+          0.451,
+          0.399,
+          0.401,
+          0.349,
+          0.955,
+          0.224,
+          0.173,
+          0.425
+        ],
+        "RAFT": [
+          0.467,
+          0.432,
+          0.406,
+          0.369,
+          1.129,
+          0.228,
+          0.187,
+          0.435
+        ],
+        "DUET": [
+          0.479,
+          0.4,
+          0.411,
+          0.351,
+          1.202,
+          0.213,
+          0.192,
+          0.428
+        ],
+        "TimeMixer": [
+          0.463,
+          0.433,
+          0.474,
+          0.358,
+          0.996,
+          0.239,
+          0.215,
+          0.506
+        ],
+        "CycleNet": [
+          0.473,
+          0.401,
+          0.426,
+          0.362,
+          1.043,
+          0.241,
+          0.2,
+          0.45
+        ],
+        "PatchTST": [
+          0.716,
+          0.434,
+          0.624,
+          0.465,
+          1.046,
+          0.208,
+          0.208,
+          0.435
+        ],
+        "DLinear": [
+          0.68,
+          0.519,
+          0.464,
+          0.385,
+          0.911,
+          0.236,
+          0.194,
+          0.45
+        ],
+        "TimesNet": [
+          0.971,
+          0.521,
+          1.02,
+          0.491,
+          1.469,
+          0.216,
+          0.232,
+          0.666
+        ],
+        "Stationary": [
+          0.741,
+          0.537,
+          0.496,
+          0.439,
+          1.807,
+          0.691,
+          0.255,
+          0.689
+        ],
+        "Autoformer": [
+          0.66,
+          0.457,
+          0.593,
+          0.488,
+          1.91,
+          0.211,
+          0.217,
+          0.659
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange",
+        "Solar",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "720",
+      "note": ""
+    },
+    {
+      "paper": "2606.04135",
+      "title": "SARAF · 原文方法对比",
+      "ref": "表 4",
+      "metric": "MAE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "SARAF": [
+          0.473,
+          0.447,
+          0.41,
+          0.383,
+          0.728,
+          0.27,
+          0.274,
+          0.295
+        ],
+        "RAFT": [
+          0.477,
+          0.472,
+          0.412,
+          0.398,
+          0.805,
+          0.27,
+          0.282,
+          0.298
+        ],
+        "DUET": [
+          0.49,
+          0.438,
+          0.419,
+          0.378,
+          0.783,
+          0.253,
+          0.283,
+          0.273
+        ],
+        "TimeMixer": [
+          0.477,
+          0.456,
+          0.453,
+          0.386,
+          0.746,
+          0.292,
+          0.311,
+          0.313
+        ],
+        "CycleNet": [
+          0.487,
+          0.44,
+          0.421,
+          0.39,
+          0.756,
+          0.287,
+          0.291,
+          0.305
+        ],
+        "PatchTST": [
+          0.616,
+          0.465,
+          0.533,
+          0.452,
+          0.778,
+          0.26,
+          0.299,
+          0.291
+        ],
+        "DLinear": [
+          0.612,
+          0.527,
+          0.463,
+          0.405,
+          0.713,
+          0.295,
+          0.293,
+          0.305
+        ],
+        "TimesNet": [
+          0.693,
+          0.514,
+          0.674,
+          0.472,
+          0.825,
+          0.267,
+          0.326,
+          0.351
+        ],
+        "Stationary": [
+          0.605,
+          0.54,
+          0.485,
+          0.458,
+          1.048,
+          0.65,
+          0.359,
+          0.422
+        ],
+        "Autoformer": [
+          0.582,
+          0.476,
+          0.517,
+          0.466,
+          1.006,
+          0.276,
+          0.319,
+          0.36
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange",
+        "Solar",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "720",
+      "note": ""
+    },
+    {
+      "paper": "2606.04135",
+      "title": "SARAF · 原文方法对比",
+      "ref": "表 4",
+      "metric": "MSE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "SARAF": [
+          0.415,
+          0.34,
+          0.346,
+          0.248,
+          0.394,
+          0.206,
+          0.152,
+          0.395
+        ],
+        "RAFT": [
+          0.418,
+          0.358,
+          0.347,
+          0.257,
+          0.449,
+          0.211,
+          0.156,
+          0.401
+        ],
+        "DUET": [
+          0.43,
+          0.358,
+          0.349,
+          0.254,
+          0.469,
+          0.198,
+          0.163,
+          0.38
+        ],
+        "TimeMixer": [
+          0.442,
+          0.369,
+          0.385,
+          0.26,
+          0.416,
+          0.222,
+          0.169,
+          0.485
+        ],
+        "CycleNet": [
+          0.443,
+          0.353,
+          0.369,
+          0.259,
+          0.42,
+          0.224,
+          0.159,
+          0.412
+        ],
+        "PatchTST": [
+          0.635,
+          0.412,
+          0.548,
+          0.348,
+          0.436,
+          0.189,
+          0.162,
+          0.397
+        ],
+        "DLinear": [
+          0.521,
+          0.445,
+          0.4,
+          0.29,
+          0.386,
+          0.216,
+          0.155,
+          0.405
+        ],
+        "TimesNet": [
+          0.909,
+          0.486,
+          0.926,
+          0.418,
+          0.681,
+          0.201,
+          0.203,
+          0.624
+        ],
+        "Stationary": [
+          0.592,
+          0.448,
+          0.526,
+          0.367,
+          1.087,
+          0.705,
+          0.241,
+          0.679
+        ],
+        "Autoformer": [
+          0.6,
+          0.388,
+          0.509,
+          0.36,
+          0.789,
+          0.202,
+          0.197,
+          0.641
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange",
+        "Solar",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2606.04135",
+      "title": "SARAF · 原文方法对比",
+      "ref": "表 4",
+      "metric": "MAE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "SARAF": [
+          0.435,
+          0.392,
+          0.378,
+          0.314,
+          0.415,
+          0.258,
+          0.251,
+          0.28
+        ],
+        "RAFT": [
+          0.434,
+          0.408,
+          0.377,
+          0.321,
+          0.444,
+          0.255,
+          0.253,
+          0.281
+        ],
+        "DUET": [
+          0.447,
+          0.405,
+          0.382,
+          0.314,
+          0.446,
+          0.245,
+          0.254,
+          0.249
+        ],
+        "TimeMixer": [
+          0.453,
+          0.412,
+          0.404,
+          0.323,
+          0.433,
+          0.272,
+          0.269,
+          0.298
+        ],
+        "CycleNet": [
+          0.454,
+          0.398,
+          0.39,
+          0.323,
+          0.428,
+          0.284,
+          0.254,
+          0.284
+        ],
+        "PatchTST": [
+          0.565,
+          0.446,
+          0.492,
+          0.381,
+          0.455,
+          0.246,
+          0.256,
+          0.273
+        ],
+        "DLinear": [
+          0.508,
+          0.472,
+          0.422,
+          0.346,
+          0.422,
+          0.278,
+          0.255,
+          0.28
+        ],
+        "TimesNet": [
+          0.679,
+          0.491,
+          0.653,
+          0.426,
+          0.534,
+          0.272,
+          0.304,
+          0.334
+        ],
+        "Stationary": [
+          0.55,
+          0.478,
+          0.495,
+          0.409,
+          0.8,
+          0.625,
+          0.348,
+          0.42
+        ],
+        "Autoformer": [
+          0.556,
+          0.428,
+          0.48,
+          0.396,
+          0.607,
+          0.261,
+          0.3,
+          0.353
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Exchange",
+        "Solar",
+        "Electricity",
+        "Traffic"
+      ],
+      "L": "720",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2604.05543",
+      "title": "CRAFT · 原文方法对比",
+      "ref": "表 2",
+      "metric": "MSE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "CRAFT": [
+          0.371,
+          0.272,
+          0.31,
+          0.162,
+          0.134,
+          0.387,
+          0.167
+        ],
+        "RAFT": [
+          0.367,
+          0.276,
+          0.302,
+          0.164,
+          0.133,
+          0.378,
+          0.165
+        ],
+        "TimeMixer": [
+          0.375,
+          0.289,
+          0.32,
+          0.175,
+          0.153,
+          0.462,
+          0.163
+        ],
+        "PatchTST": [
+          0.46,
+          0.308,
+          0.352,
+          0.183,
+          0.19,
+          0.526,
+          0.186
+        ],
+        "TimesNet": [
+          0.384,
+          0.34,
+          0.338,
+          0.187,
+          0.168,
+          0.593,
+          0.172
+        ],
+        "MICN": [
+          0.426,
+          0.372,
+          0.365,
+          0.197,
+          0.18,
+          0.577,
+          0.198
+        ],
+        "DLinear": [
+          0.397,
+          0.34,
+          0.346,
+          0.193,
+          0.21,
+          0.65,
+          0.195
+        ],
+        "Stationary": [
+          0.513,
+          0.476,
+          0.386,
+          0.192,
+          0.169,
+          0.612,
+          0.173
+        ],
+        "Autoformer": [
+          0.449,
+          0.346,
+          0.505,
+          0.255,
+          0.201,
+          0.613,
+          0.266
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Traffic",
+        "Weather"
+      ],
+      "L": "未核实",
+      "H": "96",
+      "note": ""
+    },
+    {
+      "paper": "2604.05543",
+      "title": "CRAFT · 原文方法对比",
+      "ref": "表 2",
+      "metric": "MAE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "CRAFT": [
+          0.398,
+          0.336,
+          0.354,
+          0.253,
+          0.23,
+          0.273,
+          0.221
+        ],
+        "RAFT": [
+          0.397,
+          0.344,
+          0.349,
+          0.256,
+          0.232,
+          0.273,
+          0.222
+        ],
+        "TimeMixer": [
+          0.4,
+          0.341,
+          0.357,
+          0.258,
+          0.247,
+          0.285,
+          0.209
+        ],
+        "PatchTST": [
+          0.447,
+          0.355,
+          0.374,
+          0.27,
+          0.296,
+          0.347,
+          0.227
+        ],
+        "TimesNet": [
+          0.402,
+          0.374,
+          0.375,
+          0.267,
+          0.272,
+          0.321,
+          0.22
+        ],
+        "MICN": [
+          0.446,
+          0.424,
+          0.387,
+          0.296,
+          0.293,
+          0.35,
+          0.261
+        ],
+        "DLinear": [
+          0.412,
+          0.394,
+          0.374,
+          0.293,
+          0.302,
+          0.396,
+          0.252
+        ],
+        "Stationary": [
+          0.491,
+          0.458,
+          0.398,
+          0.274,
+          0.273,
+          0.338,
+          0.223
+        ],
+        "Autoformer": [
+          0.459,
+          0.388,
+          0.475,
+          0.339,
+          0.317,
+          0.388,
+          0.336
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Traffic",
+        "Weather"
+      ],
+      "L": "未核实",
+      "H": "96",
+      "note": ""
+    },
+    {
+      "paper": "2604.05543",
+      "title": "CRAFT · 原文方法对比",
+      "ref": "表 2",
+      "metric": "MSE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "CRAFT": [
+          0.411,
+          0.333,
+          0.337,
+          0.217,
+          0.15,
+          0.401,
+          0.212
+        ],
+        "RAFT": [
+          0.411,
+          0.347,
+          0.329,
+          0.219,
+          0.149,
+          0.391,
+          0.211
+        ],
+        "TimeMixer": [
+          0.429,
+          0.372,
+          0.361,
+          0.237,
+          0.166,
+          0.473,
+          0.208
+        ],
+        "PatchTST": [
+          0.512,
+          0.393,
+          0.39,
+          0.255,
+          0.199,
+          0.522,
+          0.234
+        ],
+        "TimesNet": [
+          0.436,
+          0.402,
+          0.374,
+          0.249,
+          0.184,
+          0.617,
+          0.219
+        ],
+        "MICN": [
+          0.454,
+          0.492,
+          0.403,
+          0.284,
+          0.189,
+          0.589,
+          0.239
+        ],
+        "DLinear": [
+          0.446,
+          0.482,
+          0.382,
+          0.284,
+          0.21,
+          0.598,
+          0.237
+        ],
+        "Stationary": [
+          0.534,
+          0.512,
+          0.459,
+          0.28,
+          0.182,
+          0.613,
+          0.245
+        ],
+        "Autoformer": [
+          0.5,
+          0.456,
+          0.553,
+          0.281,
+          0.222,
+          0.616,
+          0.307
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Traffic",
+        "Weather"
+      ],
+      "L": "未核实",
+      "H": "192",
+      "note": ""
+    },
+    {
+      "paper": "2604.05543",
+      "title": "CRAFT · 原文方法对比",
+      "ref": "表 2",
+      "metric": "MAE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "CRAFT": [
+          0.422,
+          0.377,
+          0.368,
+          0.293,
+          0.245,
+          0.282,
+          0.262
+        ],
+        "RAFT": [
+          0.427,
+          0.393,
+          0.367,
+          0.296,
+          0.247,
+          0.277,
+          0.264
+        ],
+        "TimeMixer": [
+          0.421,
+          0.392,
+          0.381,
+          0.299,
+          0.256,
+          0.296,
+          0.25
+        ],
+        "PatchTST": [
+          0.477,
+          0.405,
+          0.393,
+          0.314,
+          0.304,
+          0.332,
+          0.265
+        ],
+        "TimesNet": [
+          0.429,
+          0.414,
+          0.387,
+          0.309,
+          0.289,
+          0.336,
+          0.261
+        ],
+        "MICN": [
+          0.464,
+          0.492,
+          0.408,
+          0.361,
+          0.302,
+          0.356,
+          0.299
+        ],
+        "DLinear": [
+          0.441,
+          0.479,
+          0.391,
+          0.361,
+          0.305,
+          0.37,
+          0.295
+        ],
+        "Stationary": [
+          0.504,
+          0.493,
+          0.444,
+          0.339,
+          0.286,
+          0.34,
+          0.285
+        ],
+        "Autoformer": [
+          0.482,
+          0.452,
+          0.496,
+          0.34,
+          0.334,
+          0.382,
+          0.367
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Traffic",
+        "Weather"
+      ],
+      "L": "未核实",
+      "H": "192",
+      "note": ""
+    },
+    {
+      "paper": "2604.05543",
+      "title": "CRAFT · 原文方法对比",
+      "ref": "表 2",
+      "metric": "MSE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "CRAFT": [
+          0.443,
+          0.358,
+          0.367,
+          0.27,
+          0.165,
+          0.411,
+          0.258
+        ],
+        "RAFT": [
+          0.436,
+          0.376,
+          0.355,
+          0.275,
+          0.161,
+          0.402,
+          0.26
+        ],
+        "TimeMixer": [
+          0.484,
+          0.386,
+          0.39,
+          0.298,
+          0.185,
+          0.498,
+          0.251
+        ],
+        "PatchTST": [
+          0.546,
+          0.427,
+          0.421,
+          0.309,
+          0.217,
+          0.517,
+          0.284
+        ],
+        "TimesNet": [
+          0.638,
+          0.452,
+          0.41,
+          0.321,
+          0.198,
+          0.629,
+          0.28
+        ],
+        "MICN": [
+          0.493,
+          0.607,
+          0.436,
+          0.381,
+          0.198,
+          0.594,
+          0.285
+        ],
+        "DLinear": [
+          0.489,
+          0.591,
+          0.415,
+          0.382,
+          0.223,
+          0.605,
+          0.282
+        ],
+        "Stationary": [
+          0.588,
+          0.552,
+          0.495,
+          0.334,
+          0.2,
+          0.618,
+          0.321
+        ],
+        "Autoformer": [
+          0.521,
+          0.482,
+          0.621,
+          0.339,
+          0.231,
+          0.622,
+          0.359
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Traffic",
+        "Weather"
+      ],
+      "L": "未核实",
+      "H": "336",
+      "note": ""
+    },
+    {
+      "paper": "2604.05543",
+      "title": "CRAFT · 原文方法对比",
+      "ref": "表 2",
+      "metric": "MAE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "CRAFT": [
+          0.443,
+          0.403,
+          0.386,
+          0.328,
+          0.26,
+          0.281,
+          0.297
+        ],
+        "RAFT": [
+          0.442,
+          0.425,
+          0.383,
+          0.336,
+          0.259,
+          0.282,
+          0.302
+        ],
+        "TimeMixer": [
+          0.458,
+          0.414,
+          0.404,
+          0.34,
+          0.277,
+          0.296,
+          0.287
+        ],
+        "PatchTST": [
+          0.496,
+          0.436,
+          0.414,
+          0.347,
+          0.319,
+          0.334,
+          0.301
+        ],
+        "TimesNet": [
+          0.469,
+          0.452,
+          0.411,
+          0.351,
+          0.3,
+          0.336,
+          0.306
+        ],
+        "MICN": [
+          0.487,
+          0.555,
+          0.431,
+          0.429,
+          0.312,
+          0.358,
+          0.336
+        ],
+        "DLinear": [
+          0.467,
+          0.541,
+          0.415,
+          0.429,
+          0.319,
+          0.373,
+          0.331
+        ],
+        "Stationary": [
+          0.535,
+          0.551,
+          0.464,
+          0.361,
+          0.304,
+          0.328,
+          0.338
+        ],
+        "Autoformer": [
+          0.496,
+          0.486,
+          0.537,
+          0.372,
+          0.338,
+          0.337,
+          0.395
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Traffic",
+        "Weather"
+      ],
+      "L": "未核实",
+      "H": "336",
+      "note": ""
+    },
+    {
+      "paper": "2604.05543",
+      "title": "CRAFT · 原文方法对比",
+      "ref": "表 2",
+      "metric": "MSE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "CRAFT": [
+          0.456,
+          0.396,
+          0.426,
+          0.351,
+          0.204,
+          0.448,
+          0.322
+        ],
+        "RAFT": [
+          0.467,
+          0.436,
+          0.406,
+          0.359,
+          0.197,
+          0.434,
+          0.327
+        ],
+        "TimeMixer": [
+          0.498,
+          0.412,
+          0.454,
+          0.391,
+          0.225,
+          0.506,
+          0.339
+        ],
+        "PatchTST": [
+          0.544,
+          0.436,
+          0.462,
+          0.412,
+          0.258,
+          0.552,
+          0.356
+        ],
+        "TimesNet": [
+          0.521,
+          0.462,
+          0.478,
+          0.408,
+          0.22,
+          0.64,
+          0.365
+        ],
+        "MICN": [
+          0.526,
+          0.824,
+          0.489,
+          0.549,
+          0.217,
+          0.613,
+          0.351
+        ],
+        "DLinear": [
+          0.513,
+          0.839,
+          0.473,
+          0.558,
+          0.258,
+          0.645,
+          0.345
+        ],
+        "Stationary": [
+          0.643,
+          0.562,
+          0.585,
+          0.417,
+          0.222,
+          0.653,
+          0.414
+        ],
+        "Autoformer": [
+          0.514,
+          0.515,
+          0.671,
+          0.433,
+          0.254,
+          0.66,
+          0.419
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Traffic",
+        "Weather"
+      ],
+      "L": "未核实",
+      "H": "720",
+      "note": ""
+    },
+    {
+      "paper": "2604.05543",
+      "title": "CRAFT · 原文方法对比",
+      "ref": "表 2",
+      "metric": "MAE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "CRAFT": [
+          0.471,
+          0.442,
+          0.423,
+          0.381,
+          0.293,
+          0.301,
+          0.343
+        ],
+        "RAFT": [
+          0.478,
+          0.473,
+          0.413,
+          0.392,
+          0.297,
+          0.297,
+          0.355
+        ],
+        "TimeMixer": [
+          0.482,
+          0.434,
+          0.441,
+          0.396,
+          0.31,
+          0.313,
+          0.341
+        ],
+        "PatchTST": [
+          0.517,
+          0.45,
+          0.449,
+          0.404,
+          0.352,
+          0.352,
+          0.349
+        ],
+        "TimesNet": [
+          0.5,
+          0.468,
+          0.45,
+          0.403,
+          0.32,
+          0.35,
+          0.359
+        ],
+        "MICN": [
+          0.526,
+          0.655,
+          0.462,
+          0.522,
+          0.33,
+          0.361,
+          0.388
+        ],
+        "DLinear": [
+          0.51,
+          0.661,
+          0.451,
+          0.525,
+          0.35,
+          0.394,
+          0.382
+        ],
+        "Stationary": [
+          0.616,
+          0.56,
+          0.516,
+          0.413,
+          0.321,
+          0.355,
+          0.41
+        ],
+        "Autoformer": [
+          0.512,
+          0.511,
+          0.561,
+          0.432,
+          0.361,
+          0.408,
+          0.428
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Traffic",
+        "Weather"
+      ],
+      "L": "未核实",
+      "H": "720",
+      "note": ""
+    },
+    {
+      "paper": "2604.05543",
+      "title": "CRAFT · 原文方法对比",
+      "ref": "表 2",
+      "metric": "MSE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "CRAFT": [
+          0.42,
+          0.34,
+          0.36,
+          0.25,
+          0.163,
+          0.412,
+          0.24
+        ],
+        "RAFT": [
+          0.42,
+          0.359,
+          0.348,
+          0.254,
+          0.16,
+          0.401,
+          0.241
+        ],
+        "TimeMixer": [
+          0.447,
+          0.364,
+          0.381,
+          0.275,
+          0.182,
+          0.484,
+          0.24
+        ],
+        "PatchTST": [
+          0.516,
+          0.391,
+          0.406,
+          0.29,
+          0.216,
+          0.529,
+          0.265
+        ],
+        "TimesNet": [
+          0.495,
+          0.414,
+          0.4,
+          0.291,
+          0.193,
+          0.62,
+          0.251
+        ],
+        "MICN": [
+          0.475,
+          0.574,
+          0.423,
+          0.353,
+          0.196,
+          0.593,
+          0.268
+        ],
+        "DLinear": [
+          0.461,
+          0.563,
+          0.404,
+          0.354,
+          0.225,
+          0.625,
+          0.265
+        ],
+        "Stationary": [
+          0.57,
+          0.526,
+          0.481,
+          0.306,
+          0.193,
+          0.624,
+          0.288
+        ],
+        "Autoformer": [
+          0.496,
+          0.45,
+          0.588,
+          0.327,
+          0.227,
+          0.628,
+          0.338
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Traffic",
+        "Weather"
+      ],
+      "L": "未核实",
+      "H": "四跨度均值",
+      "note": ""
+    },
+    {
+      "paper": "2604.05543",
+      "title": "CRAFT · 原文方法对比",
+      "ref": "表 2",
+      "metric": "MAE",
+      "kind": "跨模型",
+      "base": "RAFT",
+      "data": {
+        "CRAFT": [
+          0.434,
+          0.39,
+          0.383,
+          0.314,
+          0.257,
+          0.284,
+          0.281
+        ],
+        "RAFT": [
+          0.436,
+          0.409,
+          0.378,
+          0.32,
+          0.259,
+          0.282,
+          0.286
+        ],
+        "TimeMixer": [
+          0.44,
+          0.395,
+          0.396,
+          0.323,
+          0.273,
+          0.298,
+          0.272
+        ],
+        "PatchTST": [
+          0.484,
+          0.412,
+          0.409,
+          0.334,
+          0.318,
+          0.341,
+          0.286
+        ],
+        "TimesNet": [
+          0.45,
+          0.427,
+          0.406,
+          0.333,
+          0.304,
+          0.336,
+          0.294
+        ],
+        "MICN": [
+          0.481,
+          0.532,
+          0.422,
+          0.402,
+          0.309,
+          0.356,
+          0.321
+        ],
+        "DLinear": [
+          0.458,
+          0.519,
+          0.408,
+          0.402,
+          0.319,
+          0.383,
+          0.315
+        ],
+        "Stationary": [
+          0.537,
+          0.516,
+          0.456,
+          0.347,
+          0.296,
+          0.34,
+          0.314
+        ],
+        "Autoformer": [
+          0.487,
+          0.459,
+          0.517,
+          0.371,
+          0.364,
+          0.379,
+          0.382
+        ]
+      },
+      "ds": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Traffic",
+        "Weather"
+      ],
+      "L": "未核实",
+      "H": "四跨度均值",
+      "note": ""
+    }
+  ]
+}
